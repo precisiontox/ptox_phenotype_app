@@ -723,7 +723,125 @@ h2 {
   margin-top: 1rem;
 }
 
+/* Dose-response grid: rows = chemicals, columns = endpoint x duration */
+.dose-chemicals {
+  margin-top: 1rem;
+}
+
+.dose-matrix-scroll {
+  overflow-x: auto;
+  padding-bottom: 0.25rem;
+}
+
+.dose-matrix {
+  display: grid;
+  gap: 0.75rem 1rem;
+  align-items: stretch;
+}
+
+.dose-matrix-col-header {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  padding: 0.5rem 0.75rem;
+  border-radius: 10px;
+  background: var(--ptox-tint);
+  color: var(--ptox-blue);
+  font-size: 0.9rem;
+}
+
+.dose-matrix-col-header span {
+  color: var(--ptox-muted);
+  font-size: 0.8rem;
+}
+
+.dose-matrix-row-header {
+  grid-column: 1 / -1;
+  margin: 0.5rem 0 0;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--ptox-line);
+  font-size: 1rem;
+  color: var(--ptox-blue);
+}
+
+.dose-matrix-empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 420px;
+  border: 1px dashed var(--ptox-line);
+  border-radius: 14px;
+  color: var(--ptox-muted);
+  font-size: 0.9rem;
+  text-align: center;
+  padding: 1rem;
+}
+
 /* ---- Form controls ---- */
+
+.field-hint {
+  font-size: 0.78rem;
+  font-weight: 400;
+  color: var(--ptox-muted);
+}
+
+/* Tom Select (typeahead multi-select) matched to the native selects */
+.sidebar-panel .ts-wrapper {
+  width: 100%;
+}
+
+.ts-wrapper.multi .ts-control {
+  border: 1px solid var(--ptox-line);
+  border-radius: 10px;
+  padding: 0.4rem 0.55rem;
+  min-height: 2.6rem;
+  font-size: 0.95rem;
+  box-shadow: none;
+}
+
+.ts-wrapper.focus .ts-control {
+  border-color: var(--ptox-blue);
+  box-shadow: 0 0 0 2px rgba(5, 74, 129, 0.2);
+}
+
+.ts-wrapper.disabled .ts-control {
+  background: #f3f7fa;
+  opacity: 1;
+}
+
+.ts-wrapper .ts-control input[type="text"] {
+  border: 0;
+  padding: 0;
+  border-radius: 0;
+  background: transparent;
+  min-width: 6rem;
+}
+
+.ts-wrapper.multi .ts-control > .item {
+  background: var(--ptox-tint);
+  border: 1px solid var(--ptox-line);
+  border-radius: 6px;
+  color: var(--ptox-blue);
+  font-weight: 600;
+  font-size: 0.85rem;
+}
+
+.ts-wrapper.multi .ts-control > .item.active {
+  background: var(--ptox-blue);
+  border-color: var(--ptox-blue);
+  color: #fff;
+}
+
+.ts-dropdown {
+  border-color: var(--ptox-line);
+  border-radius: 0 0 10px 10px;
+  font-size: 0.9rem;
+}
+
+.ts-dropdown .active {
+  background: var(--ptox-tint);
+  color: var(--ptox-blue);
+}
 
 .filters {
   display: grid;

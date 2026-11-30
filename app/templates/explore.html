@@ -5,7 +5,7 @@
 <section class="panel hero">
     <h1 class="page-title">Single-Endpoint View</h1>
     <p class="page-subtitle">
-        Select organism and endpoint to explore the data distribution, chemical ranking and dose-response curve for every chemical. The table at the bottom shows all individual records matching the current filters.
+        Select organism and endpoint to explore the data distribution, chemical ranking and dose-response curves. Select several chemicals and endpoints to compare their dose-response curves in a grid. The table at the bottom shows all individual records matching the current filters.
     </p>
 </section>
 
@@ -37,16 +37,19 @@
             </label>
 
             <label>
-                <b>Endpoint</b>
-                <select id="endpoint-select" disabled>
-                    <option value="">Select endpoint...</option>
-                </select>
+                <b>Endpoints</b>
+                <select id="endpoint-select" multiple disabled placeholder="Type to search endpoints..."></select>
+                <span class="field-hint">Select several endpoints to see their dose-response curves side by side.</span>
+            </label>
+            <label id="focus-endpoint-field" hidden>
+                <b>Endpoint for distribution &amp; ranking</b>
+                <select id="focus-endpoint-select"></select>
+                <span class="field-hint">The info card, distribution and ranking show one endpoint at a time.</span>
             </label>
             <label>
-                <b>Chemical</b>
-                <select id="chemical-select" disabled>
-                    <option value="">Select chemical...</option>
-                </select>
+                <b>Chemicals</b>
+                <select id="chemical-select" multiple disabled placeholder="Type to search chemicals..."></select>
+                <span class="field-hint">Type a name or PTX code. Select several chemicals to compare their dose-response curves.</span>
             </label>
         </div>
     </aside>
@@ -124,9 +127,10 @@
                     Dose-response curves
                     <span class="selector-help" tabindex="0" aria-label="Dose-response curves help">?</span>
                     <span class="selector-tooltip" role="tooltip">
-                        Shows endpoint response against exposure concentration for the <strong>selected chemical</strong>, grouped by exposure duration.<br>
+                        Shows endpoint response against exposure concentration as a grid: <strong>one row per selected chemical</strong> and <strong>one column per selected endpoint</strong> (split by exposure duration).<br>
                         By default, all batches are pooled into a single curve: conditions at the same concentration are treated as replicates, and the control line is the mean of the controls from those batches.<br>
-                        Enable "Separate curve per batch" to draw one line per experiment batch (for both exposures and controls).
+                        Enable "Separate curve per batch" to draw one line per experiment batch (for both exposures and controls).<br>
+                        Enable "Same y-axis range per column" to give all chemicals the same y-axis for each endpoint and duration, so their responses can be compared directly.
                     </span>
                 </h2>
                 <p class="section-note">
@@ -143,15 +147,19 @@
                     <input type="checkbox" id="dose-by-batch">
                     Separate curve per batch
                 </label>
+                <label class="checkbox-control">
+                    <input type="checkbox" id="dose-shared-y">
+                    Same y-axis range per column
+                </label>
             </div>
-            <div id="dose-response-container" class="dose-grid"></div>
+            <div id="dose-response-container" class="dose-chemicals"></div>
         </div>
 
         <div class="section-card">
             <div class="section-card-header">
                 <h2>Database records</h2>
                 <p class="section-note">
-                    All database records corresponding to the selected endpoint (and chemical if selected).
+                    All database records corresponding to the selected endpoints (and chemicals if selected).
                 </p>
             </div>
             <div class="toolbar">
@@ -208,6 +216,7 @@
 {% block styles %}
 <link rel="stylesheet" href="https://cdn.datatables.net/1.13.8/css/jquery.dataTables.min.css">
 <link rel="stylesheet" href="https://cdn.datatables.net/buttons/2.4.2/css/buttons.dataTables.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/tom-select@2.3.1/dist/css/tom-select.min.css">
 {% endblock %}
 
 {% block scripts %}
@@ -217,5 +226,6 @@
 <script src="https://cdn.datatables.net/buttons/2.4.2/js/dataTables.buttons.min.js"></script>
 <script src="https://cdn.datatables.net/buttons/2.4.2/js/buttons.html5.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/tom-select@2.3.1/dist/js/tom-select.complete.min.js"></script>
 <script src="{{ url_for('static', filename='js/explore.js') }}"></script>
 {% endblock %}

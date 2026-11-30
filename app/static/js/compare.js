@@ -126,7 +126,7 @@ function compareSelections() {
 function updateCompareMetricNote() {
     const metric = document.getElementById("compare-metric-select").value;
     const note = document.getElementById("compare-metric-note");
-    if (metric === "zscore") {
+    if (metric === "zscore" || metric === "zscore_exposures") {
         note.textContent = "Z-score colors are centered on 0, with values from -1 to +1 shown in grey as a non-significant range.";
     } else {
         note.textContent = "Heatmap colors are normalized by endpoint so endpoints with different units and scales can be compared visually.";
@@ -566,16 +566,17 @@ async function loadCompareHeatmap() {
     // Keep the raw values for hover
     const rawZ = data.z.map(row => row.slice());
 
-    const usesZScoreColorScale = data.metric === "zscore";
+    const usesZScoreColorScale = data.metric === "zscore" || data.metric === "zscore_exposures";
     const displayZ = usesZScoreColorScale
         ? data.z.map(row => row.slice())
         : normalizeHeatmapColumns(data.z);
     renderComparePca(data, displayZ);
 
     const titleMap = {
-        difference: "Chemical comparison heatmap — Difference",
-        zscore: "Chemical comparison heatmap — Z-score",
-        response_score: "Chemical comparison heatmap — Dose-response evidence"
+        difference: "Chemical comparison heatmap — Difference at peak response",
+        zscore: "Chemical comparison heatmap — Peak z-score",
+        response_score: "Chemical comparison heatmap — AUC (area under the dose-response curve)",
+        zscore_exposures: "Chemical comparison heatmap — Peak z-score vs all exposures"
     };
 
     // Dynamic height so all chemicals are actually visible

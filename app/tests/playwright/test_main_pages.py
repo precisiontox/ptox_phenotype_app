@@ -112,13 +112,30 @@ def test_explore_options_selectors(page):
     expect(category_select).to_be_enabled()
     category_select.select_option(index=1)
     
-    # Check status change, select first option
+    # Check status change, then pick two endpoints in the endpoint typeahead
     expect(endpoint_select).to_be_enabled()
-    endpoint_select.select_option(index=1)
+    page.locator("#endpoint-select-ts-control").click()
+    endpoint_options = page.locator("#endpoint-select-ts-dropdown .option")
+    endpoint_options.first.wait_for()
+    n_endpoints = min(endpoint_options.count(), 2)  # some categories have a single endpoint
+    for _ in range(n_endpoints):
+        endpoint_options.first.click()
+    page.keyboard.press("Escape")
+    expect(page.locator("#endpoint-select + .ts-wrapper .item")).to_have_count(n_endpoints)
+    if n_endpoints > 1:
+        expect(page.locator("#focus-endpoint-field")).to_be_visible()
 
-    # Check status change, select first option
+    # Check status change, then pick two chemicals in the chemical typeahead
     expect(chemical_select).to_be_enabled()
-    chemical_select.select_option(index=1)
+    page.locator("#chemical-select-ts-control").click()
+    chemical_options = page.locator("#chemical-select-ts-dropdown .option")
+    chemical_options.first.click()
+    chemical_options.first.click()
+    page.keyboard.press("Escape")
+    expect(page.locator("#chemical-select + .ts-wrapper .item")).to_have_count(2)
+
+    # One row header per selected chemical in the dose-response grid
+    expect(page.locator("#dose-response-container .dose-matrix-row-header")).to_have_count(2)
 
     # Check info cards change
     expect(page.locator("#organism-info .info-row")).to_have_count(4)

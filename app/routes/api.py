@@ -89,7 +89,8 @@ def health():
 def explore_options():
     organism_id = request.args.get("organism_id", type=int)
     effect_type = request.args.get("effect_type", type=str)
-    endpoint_name = request.args.get("endpoint_name", type=str)
+    # One or more endpoints; chemicals are those tested for any of them
+    endpoint_names = get_endpoint_names_arg()
 
     categories = []
     endpoints = []
@@ -103,6 +104,7 @@ def explore_options():
             JOIN biosystem b
               ON pef.biosystem_id = b.biosystem_id
             WHERE b.organism_id = :organism_id
+              AND pef.analysis_flag IS NULL
             ORDER BY pef.type
         """, {"organism_id": organism_id})
 
@@ -116,11 +118,13 @@ def explore_options():
             WHERE
                 b.organism_id = :organism_id
                 AND (:effect_type IS NULL OR pef.type = :effect_type)
+                AND pef.analysis_flag IS NULL
             ORDER BY pef.display_name
         """, {"organism_id": organism_id, "effect_type": effect_type or None})
 
-        if endpoint_name:
-            chemicals = fetch_all("""
+        if endpoint_names:
+            endpoint_filter_sql, endpoint_params = endpoint_name_filter(endpoint_names)
+            chemicals = fetch_all(f"""
                 SELECT DISTINCT
                     c.ptx_code,
                     c.full_ptx_code,
@@ -140,11 +144,11 @@ def explore_options():
                     b.organism_id = :organism_id
                     AND pr.effect_value IS NOT NULL
                     AND pc.is_control = FALSE
-                    AND pef.name = :endpoint_name
+                    {endpoint_filter_sql}
                 ORDER BY c.ptx_code
             """, {
                 "organism_id": organism_id,
-                "endpoint_name": endpoint_name,
+                **endpoint_params,
             })
         else:
             chemicals = fetch_all("""
@@ -822,12 +826,47 @@ def explore_ranking():
 def explore_table():
     organism_id = request.args.get("organism_id", type=int)
     effect_type = request.args.get("effect_type", type=str)
-    endpoint_name = request.args.get("endpoint_name", type=str)
-    ptx_code = request.args.get("ptx_code", type=int)
+    endpoint_names = get_endpoint_names_arg()
+    endpoint_filter_sql, endpoint_params = endpoint_name_filter(endpoint_names)
+    # Accept one or more chemicals (?ptx_code=1&ptx_code=2 or ?ptx_code=1,2).
+    ptx_codes = []
+    for raw in request.args.getlist("ptx_code"):
+        for part in raw.split(","):
+            part = part.strip()
+            if part.isdigit() and int(part) not in ptx_codes:
+                ptx_codes.append(int(part))
     show_all = request.args.get("show_all", "0") == "1"
 
     if not organism_id:
         return jsonify({"rows": []})
+
+    ptx_params = {f"ptx_code_{i}": code for i, code in enumerate(ptx_codes)}
+    ptx_in = ", ".join(f":{key}" for key in ptx_params)
+    if ptx_codes:
+        chemical_filter_sql = f"""
+            AND (
+                (pc.is_control = FALSE AND pc.ptx_code IN ({ptx_in}))
+                -- Controls only from the experiments in which a selected chemical was tested
+                -- for the selected endpoint (same rule as /explore/dose_response).
+                OR (
+                    pc.is_control = TRUE
+                    AND pc.phenotype_experiment_id IN (
+                        SELECT pc_exp.phenotype_experiment_id
+                        FROM phenotype_condition pc_exp
+                        JOIN phenotype_record pr_exp
+                          ON pr_exp.phenotype_condition_id = pc_exp.phenotype_condition_id
+                        JOIN phenotype_effect pef_exp
+                          ON pr_exp.phenotype_effect_id = pef_exp.phenotype_effect_id
+                        WHERE pc_exp.is_control = FALSE
+                          AND pc_exp.ptx_code IN ({ptx_in})
+                          AND (:effect_type IS NULL OR pef_exp.type = :effect_type)
+                          {endpoint_filter_sql.replace("pef.name", "pef_exp.name")}
+                    )
+                )
+            )
+        """
+    else:
+        chemical_filter_sql = ""
 
     sql = """
         SELECT
@@ -889,12 +928,21 @@ def explore_table():
         WHERE
             b.organism_id = :organism_id
             AND (:effect_type IS NULL OR pef.type = :effect_type)
-            AND (:endpoint_name IS NULL OR pef.name = :endpoint_name)
-            AND (
-                :ptx_code IS NULL
-                OR (pc.is_control = FALSE AND pc.ptx_code = :ptx_code)
-                OR pc.is_control = TRUE
-            )
+    """ + endpoint_filter_sql + chemical_filter_sql
+
+    if len(ptx_codes) == 1:
+        # One chemical: list each batch with its controls first, then the exposures by concentration.
+        sql += """
+        ORDER BY
+            pe.internal_experiment_batch_id NULLS LAST,
+            pe.phenotype_experiment_id,
+            pc.exposure_duration NULLS FIRST,
+            pc.is_control DESC,
+            pc.exposure_concentration NULLS FIRST,
+            pr.phenotype_record_id
+    """
+    else:
+        sql += """
         ORDER BY
             c.name NULLS FIRST,
             pe.internal_experiment_batch_id NULLS LAST,
@@ -909,8 +957,8 @@ def explore_table():
     rows = fetch_all(sql, {
         "organism_id": organism_id,
         "effect_type": effect_type or None,
-        "endpoint_name": endpoint_name or None,
-        "ptx_code": ptx_code,
+        **endpoint_params,
+        **ptx_params,
     })
 
     return jsonify({
@@ -934,6 +982,7 @@ def compare_options():
         JOIN biosystem b
           ON pef.biosystem_id = b.biosystem_id
         WHERE b.organism_id = :organism_id
+          AND pef.analysis_flag IS NULL
         ORDER BY pef.type
     """, {"organism_id": organism_id})
 
@@ -947,6 +996,7 @@ def compare_options():
         WHERE
             b.organism_id = :organism_id
             AND (:effect_type IS NULL OR pef.type = :effect_type)
+            AND pef.analysis_flag IS NULL
         ORDER BY pef.display_name
     """, {
         "organism_id": organism_id,
@@ -1059,6 +1109,7 @@ def compare_heatmap():
         "difference": "difference",
         "zscore": "z-score",
         "response_score": "dose-response evidence",
+        "zscore_exposures": "z-score vs exposures",
     }
     if metric not in metric_type_map:
         metric = "difference"
