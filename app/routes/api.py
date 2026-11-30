@@ -1,5 +1,4 @@
 import csv
-import json
 import math
 import statistics
 from pathlib import Path
@@ -9,40 +8,8 @@ from app.db import fetch_all, fetch_one
 
 api_bp = Blueprint("api", __name__)
 
-TOXICITY_CATEGORIES_PATH = Path(__file__).resolve().parents[1] / "static" / "data" / "toxicity_categories.tsv"
-CHEMICAL_GROUPS_PATH = Path(__file__).resolve().parents[1] / "static" / "data" / "chemical_groups.json"
-
-
-def is_relevant_toxicity_association(score, n_refs):
-    return score > 0 and (score >= 2 or (score >= 1 and n_refs >= 3))
-
-
-def load_relevant_toxicity_categories():
-    categories_by_ptx = {}
-    if not TOXICITY_CATEGORIES_PATH.exists():
-        return categories_by_ptx
-
-    with TOXICITY_CATEGORIES_PATH.open(newline="", encoding="utf-8") as handle:
-        reader = csv.DictReader(handle, delimiter="\t")
-        for row in reader:
-            ptx_code = (row.get("ptx_code") or "").strip()
-            tox_class = (row.get("tox_class") or "").strip()
-            if not ptx_code or not tox_class:
-                continue
-
-            try:
-                score = float(row.get("score") or 0)
-                n_refs = int(float(row.get("n_refs") or 0))
-            except ValueError:
-                continue
-
-            if is_relevant_toxicity_association(score, n_refs):
-                categories_by_ptx.setdefault(ptx_code, {})[tox_class] = {
-                    "score": score,
-                    "n_refs": n_refs,
-                }
-
-    return categories_by_ptx
+# Curated chemical groups (columns: compound_user_name, ptx_code, chemical_group)
+CHEMICAL_GROUPS_PATH = Path(__file__).resolve().parents[1] / "static" / "data" / "chemical_groups_table.csv"
 
 
 def load_chemical_groups():
@@ -50,10 +17,10 @@ def load_chemical_groups():
     if not CHEMICAL_GROUPS_PATH.exists():
         return groups
 
-    with CHEMICAL_GROUPS_PATH.open(encoding="utf-8") as handle:
-        for row in json.load(handle):
+    with CHEMICAL_GROUPS_PATH.open(newline="", encoding="utf-8-sig") as handle:
+        for row in csv.DictReader(handle):
             ptx_code = (row.get("ptx_code") or "").strip()
-            group_label = (row.get("group_label") or "").strip()
+            group_label = (row.get("chemical_group") or "").strip()
             if not ptx_code or not group_label:
                 continue
             groups.setdefault(group_label, set()).add(ptx_code)
@@ -1006,46 +973,6 @@ def compare_options():
     return jsonify({"categories": categories, "endpoints": endpoints})
 
 
-@api_bp.route("/compare/toxicity-categories")
-def compare_toxicity_categories():
-    organism_id = request.args.get("organism_id", type=int)
-    if not organism_id:
-        return jsonify({"categories": []})
-
-    chemical_rows = fetch_all("""
-        SELECT DISTINCT
-            c.full_ptx_code
-        FROM phenotype_condition pc
-        JOIN phenotype_experiment pe
-          ON pc.phenotype_experiment_id = pe.phenotype_experiment_id
-        JOIN biosystem b
-          ON pe.biosystem_id = b.biosystem_id
-        JOIN chemical c
-          ON pc.ptx_code = c.ptx_code
-        WHERE
-            b.organism_id = :organism_id
-            AND pc.is_control = FALSE
-            AND (
-                pc.sample_type IS NULL
-                OR pc.sample_type <> 'no_cells'
-            )
-    """, {"organism_id": organism_id})
-
-    available_ptx_codes = {row["full_ptx_code"] for row in chemical_rows}
-    categories_by_ptx = load_relevant_toxicity_categories()
-    category_counts = {}
-
-    for ptx_code in available_ptx_codes:
-        for tox_class in categories_by_ptx.get(ptx_code, {}):
-            category_counts[tox_class] = category_counts.get(tox_class, 0) + 1
-
-    categories = [
-        {"tox_class": tox_class, "n_chemicals": n_chemicals}
-        for tox_class, n_chemicals in sorted(category_counts.items())
-    ]
-    return jsonify({"categories": categories})
-
-
 @api_bp.route("/compare/rr-groups")
 def compare_rr_groups():
     organism_id = request.args.get("organism_id", type=int)
@@ -1088,7 +1015,6 @@ def compare_heatmap():
     endpoint_names = get_endpoint_names_arg()
     metric = request.args.get("metric", default="difference", type=str)
     clustering = request.args.get("clustering", default="hierarchical", type=str)
-    toxicity_category = request.args.get("toxicity_category", type=str)
     rr_group = request.args.get("rr_group", type=str)
     if clustering not in {"default", "nearest-neighbor", "hierarchical"}:
         clustering = "hierarchical"
@@ -1101,7 +1027,6 @@ def compare_heatmap():
             "customdata": [],
             "metric": metric,
             "clustering": clustering,
-            "toxicity_category": toxicity_category,
             "rr_group": rr_group,
         })
 
@@ -1194,16 +1119,8 @@ def compare_heatmap():
             "customdata": [],
             "metric": metric,
             "clustering": clustering,
-            "toxicity_category": toxicity_category,
             "rr_group": rr_group,
         })
-
-    if toxicity_category:
-        categories_by_ptx = load_relevant_toxicity_categories()
-        chemical_rows = [
-            row for row in chemical_rows
-            if toxicity_category in categories_by_ptx.get(row["full_ptx_code"], {})
-        ]
 
     if rr_group:
         rr_groups = load_chemical_groups()
@@ -1224,7 +1141,6 @@ def compare_heatmap():
             "customdata": [],
             "metric": metric,
             "clustering": clustering,
-            "toxicity_category": toxicity_category,
             "rr_group": rr_group,
         })
 
@@ -1416,7 +1332,6 @@ def compare_heatmap():
         "dendrogram": dendrogram_segments,
         "metric": metric,
         "clustering": clustering,
-        "toxicity_category": toxicity_category,
         "rr_group": rr_group,
     })
 

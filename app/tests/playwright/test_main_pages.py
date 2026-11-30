@@ -124,6 +124,9 @@ def test_explore_options_selectors(page):
     expect(page.locator("#endpoint-select + .ts-wrapper .item")).to_have_count(n_endpoints)
     if n_endpoints > 1:
         expect(page.locator("#focus-endpoint-field")).to_be_visible()
+    # Changing endpoints reloads the chemical options (debounced); wait for it
+    page.wait_for_timeout(500)
+    page.wait_for_load_state("networkidle")
 
     # Check status change, then pick two chemicals in the chemical typeahead
     expect(chemical_select).to_be_enabled()
@@ -227,7 +230,6 @@ def test_compare_full_funcionality(page):
     # Check heatmap options and heatmap state changes
     metric_select = page.locator("#compare-metric-select")
     cluster_select = page.locator("#compare-clustering-select")
-    toxicity_select = page.locator("#compare-toxicity-category-select")
     chem_group_select = page.locator("#compare-rr-group-select")
 
     before_metric = heatmap_state(page)
@@ -237,10 +239,6 @@ def test_compare_full_funcionality(page):
     before_cluster = heatmap_state(page)
     cluster_select.select_option(index=2)
     wait_for_heatmap_state_change(page, before_cluster)
-
-    before_toxicity = heatmap_state(page)
-    toxicity_select.select_option(index=1)
-    wait_for_heatmap_state_change(page, before_toxicity)
 
     before_group = heatmap_state(page)
     chem_group_select.select_option(index=1)

@@ -99,15 +99,15 @@
                                     Value represented by heatmap cells (one per chemical and endpoint). Each well/vial is compared with the reference controls of its group (e.g. its plate, run or imaging day); concentrations where most animals died or stopped moving are left out.
                                     <div><strong>Difference:</strong> response minus control baseline (median over replicates), in the endpoint's unit, at the peak response. Raw value where there are no controls.</div>
                                     <div><strong>Z-score (peak response):</strong> response relative to the controls' variability, at the strongest response confirmed by two neighbouring concentrations. Counts of affected animals (e.g. mortality, immobility) use a binomial z. Where controls do not vary (e.g. C. elegans size), the spread of all exposures is used instead. |z| &ge; 2 is unusual for an untreated sample.</div>
-                                    <div><strong>AUC (area under the dose-response curve):</strong> area under the z-score vs log<sub>10</sub>(concentration) curve divided by the tested range, i.e. the average response over the tested concentrations. Rewards responses seen across many concentrations.</div>
                                     <div><strong>Z-score vs all exposures (peak response):</strong> like the z-score, but compared with all chemicals tested for that endpoint instead of the controls: shows which chemicals respond differently from the rest. Available even without controls.</div>
+                                    <div><strong>AUC (area under the dose-response curve):</strong> area under the z-score vs log<sub>10</sub>(concentration) curve divided by the tested range, i.e. the average response over the tested concentrations. Rewards responses seen across many concentrations.</div>
                                 </div>
                             </div>
                             <select id="compare-metric-select">
                                 <option value="difference">Difference (at peak response)</option>
                                 <option value="zscore">Z-score (peak response)</option>
-                                <option value="response_score">AUC (area under the dose-response curve)</option>
                                 <option value="zscore_exposures">Z-score vs all exposures (peak response)</option>
+                                <option value="response_score">AUC (area under the dose-response curve)</option>
                             </select>
                         </label>
 
@@ -127,20 +127,6 @@
                                 <option value="default">Default</option>
                                 <option value="nearest-neighbor">Nearest-neighbor</option>
                                 <option value="hierarchical">Hierarchical clustering</option>
-                            </select>
-                        </label>
-                    </div>
-                    <div class="selector-help-group">
-                        <label>
-                            <div>
-                                Toxicity category:
-                                <span class="selector-help" tabindex="0" aria-label="Toxicity category help">?</span>
-                                <div class="selector-tooltip" role="tooltip">
-                                    <div>Show chemicals only on specific toxicity categories.</div>
-                                </div>
-                            </div>
-                            <select id="compare-toxicity-category-select" disabled>
-                                <option value="">All toxicity categories</option>
                             </select>
                         </label>
                     </div>

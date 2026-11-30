@@ -8,19 +8,39 @@ Numbers below come from the live database on 2026-11-29. Re-check them the day b
 
 ---
 
-## 0:00 – 1:30 · Hook and context (slides 1–3)
+## 0:00 – 2:00 · Hook and context (slides 1–4)
 
-> "Hi everyone, I'm [name]. In the next quarter of an hour I'll show you how to get from a chemical name to its phenotypic effects across six organisms, in a few clicks.
->
-> In PrecisionTox, many partner labs expose very different biosystems to the same chemical library: fish embryos, flies, water fleas, frog embryos, nematodes and human cell lines. Each lab has its own protocols, its own endpoints, its own file formats. The phenotype part of the Data Explorer brings all of that into one harmonised database, so you can compare it.
->
-> To make this concrete, I'll follow one chemical the whole way through: **cadmium chloride**. Everyone here knows cadmium, which makes it a good test of whether the tool tells us something sensible."
+**Slide 1 · Cover (~10 s)**
 
-*Slide 3 numbers:* 254 chemicals in the library · 6 organisms · ~4,200 phenotype experiments · ~1.6 million phenotype records · ~155 endpoints.
+> "Hi everyone, I'm [name] from [institution]. In the next quarter of an hour I'll show you the phenotype part of the PrecisionTox Data Explorer, and the Chemical Library it's built around."
+
+**Slide 2 · Six systems, six labs, diverse data (~50 s)**
+
+> "Let me start with where the data comes from. In PrecisionTox we test one shared chemical library in **six biological systems**: zebrafish and *Xenopus* embryos, the water flea *Daphnia*, the fruit fly, the nematode *C. elegans*, and human HepG2 cells.
+>
+> These experiments run in different labs at **six institutions**, and each system produces its own kind of phenotypic data. They all share one thing: **mortality**, measured in the range-finding experiments that set the test concentrations. On top of that, each system has its own endpoints. There's morphology and behaviour in the fish and frog embryos, behaviour in *Daphnia* and flies, and reporter-gene assays and cytotoxicity in the human cells. Zebrafish alone has more than 80 endpoints."
+
+**Slide 3 · Built to answer questions like these (~50 s)**
+
+> "That diversity is a strength, but it comes at a cost. Every lab has its own protocols, file formats, column names and concentration units. Without a tool like this, any comparison means **chasing spreadsheets**: collecting files from each partner, working out what each column means, converting units, matching treatments to their controls, and only then starting the actual analysis.
+>
+> The phenotype explorer does that work once, in a single harmonised database, so you can go straight to the science. It was designed to help you answer questions like these:
+> - *Which organisms and endpoints have data for my chemical, and who produced it?*
+> - *Which chemicals hit this endpoint hardest, and from what concentration?*
+> - *Does a chemical affect different species in a consistent way?*
+> - *Which chemicals share a phenotypic profile with the one I care about?*
+>
+> To show you how, I'll follow one chemical the whole way through: **cadmium chloride**. Everyone here knows cadmium, which makes it a good test of whether the tool tells us something sensible."
+
+**Slide 4 · Numbers (~10 s, optional, skip if short on time)**
+
+> "Altogether: 254 chemicals, about 4,200 experiments and 1.6 million phenotype records."
+
+*Partners (please confirm the names):* zebrafish: KIT, UFZ · *Xenopus*: WatchFrog · *Daphnia*: EMBL, UoB · fly: EMBL, IUB · *C. elegans*: IUB · HepG2: KIT, UFZ.
 
 ---
 
-## 1:30 – 3:30 · Chemical Library (slide 4 → live)
+## 2:00 – 3:45 · Chemical Library (slide 6 → live)
 
 **Switch to browser:** `dex.precisiontox.org/chem`
 
@@ -35,7 +55,7 @@ Demo:
 
 ---
 
-## 3:30 – 5:00 · Phenotype Data Overview (slide 5 → live `/`)
+## 3:45 – 5:00 · Phenotype Data Overview (slide 7 → live `/`)
 
 > "This dashboard is a live summary of what's in the database."
 
@@ -49,7 +69,7 @@ Point at, in order:
 
 ---
 
-## 5:00 – 6:30 · Experiment Records (slide 6 → live `/experiments/`)
+## 5:00 – 6:30 · Experiment Records (slide 8 → live `/experiments/`)
 
 Demo: filter **chemical = cadmium chloride** (optionally organism = *Danio rerio*).
 
@@ -61,7 +81,7 @@ Point out: zebrafish has **12 concentrations from 1.6 to 960 µmol/L** for cadmi
 
 ---
 
-## 6:30 – 9:30 · Single-Endpoint View (slide 7 → live `/explore/`): the core of the demo
+## 6:30 – 9:30 · Single-Endpoint View (slide 9 → live `/explore/`): the core of the demo
 
 Select: **Organism: *Danio rerio*** → **Category: morphology** → **Endpoint: Mean Eye Area** (96 h).
 *(Alternatives if it looks flat on the day: Swim Bladder Area, Head Length (Dorsal View).)*
@@ -76,7 +96,7 @@ Select: **Organism: *Danio rerio*** → **Category: morphology** → **Endpoint:
 
 ---
 
-## 9:30 – 12:00 · Multi-Endpoint View (slide 8 → live `/compare/`)
+## 9:30 – 12:00 · Multi-Endpoint View (slide 10 → live `/compare/`)
 
 Select: **Organism: *Danio rerio*** · metric: **z-score** · all morphology endpoints.
 
@@ -92,7 +112,7 @@ Select: **Organism: *Danio rerio*** · metric: **z-score** · all morphology end
 
 ---
 
-## 12:00 – 13:00 · Wrap-up (slides 9–10)
+## 12:00 – 13:00 · Wrap-up (slides 11–12)
 
 > "To summarise: one chemical library, six organisms, more than a million phenotype records, and every number traceable to its experiment. If you want to go further, everything is available via **Downloads** and a documented **API**, so you can pull the data straight into R or Python.
 >
