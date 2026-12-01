@@ -1033,7 +1033,7 @@ def compare_heatmap():
     metric_type_map = {
         "difference": "difference",
         "zscore": "z-score",
-        "response_score": "dose-response evidence",
+        "response_score": "AUC",
         "zscore_exposures": "z-score vs exposures",
     }
     if metric not in metric_type_map:

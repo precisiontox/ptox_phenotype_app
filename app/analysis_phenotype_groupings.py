@@ -65,7 +65,7 @@ def read_scores(path: Path) -> list[dict[str, str]]:
 
 
 def parse_group_name(group_name: str) -> tuple[str | None, str | None, str | None]:
-    for metric in ("z_score", "dose_response_evidence"):
+    for metric in ("z_score", "auc"):
         for suffix in ("up_HC", "down_HC", "up", "down"):
             marker = f"_{metric}_{suffix}"
             if group_name.endswith(marker):
@@ -126,7 +126,7 @@ def write_group_type_legend(path: Path) -> None:
         ],
         [
             "dose_response_consistency",
-            "Endpoint groups where z-score and dose-response evidence agree in direction.",
+            "Endpoint groups where z-score and AUC (area under the dose-response curve) agree in direction.",
         ],
     ]
     write_tsv(path, ["group_type", "description"], rows)
@@ -294,7 +294,7 @@ def dose_response_consistency_groups(
     for endpoint, category, biosystem in sorted({key[:3] for key in groups}):
         for direction in ("up", "down"):
             z = groups.get((endpoint, category, biosystem, "z_score", direction), set())
-            dr = groups.get((endpoint, category, biosystem, "dose_response_evidence", direction), set())
+            dr = groups.get((endpoint, category, biosystem, "auc", direction), set())
             concordant = sorted(z & dr)
             if concordant:
                 name = f"{endpoint}_z_and_dose_response_{direction}"
@@ -303,7 +303,7 @@ def dose_response_consistency_groups(
                     detail_rows.append([name, chemical, endpoint, category, biosystem, direction, "standard"])
 
             z_hc = groups.get((endpoint, category, biosystem, "z_score", f"{direction}_HC"), set())
-            dr_hc = groups.get((endpoint, category, biosystem, "dose_response_evidence", f"{direction}_HC"), set())
+            dr_hc = groups.get((endpoint, category, biosystem, "auc", f"{direction}_HC"), set())
             concordant_hc = sorted(z_hc & dr_hc)
             if concordant_hc:
                 name = f"{endpoint}_z_and_dose_response_{direction}_HC"

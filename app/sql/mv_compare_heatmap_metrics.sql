@@ -35,7 +35,7 @@
 --                                adjacent pair, the weaker z when both share a sign; the largest |.|
 --      'difference'              value - baseline, summarised the same way (raw value when the
 --                                group has no reference controls)
---      'dose-response evidence'  area under the z vs log10(concentration) curve divided by the
+--      'AUC'                     area under the z vs log10(concentration) curve divided by the
 --                                log10 range = average z over the tested range (z if one concentration)
 --      'z-score vs exposures'    like 'z-score', but each concentration's score is set against all
 --                                exposures of the endpoint instead of the controls (see exposure_reference)
@@ -50,20 +50,21 @@ WITH base AS (
         pc.is_reference_control,
         COALESCE(pc.normalisation_group, 'experiment:' || pe.phenotype_experiment_id::TEXT) AS norm_group,
         pc.exposure_concentration,
-        CASE
-            WHEN pe.biosystem_id = 1
-             AND pe.partner_id = 'UFZ'
-             AND pc.exposure_duration IN (19, 22, 24)
-                THEN 24::DOUBLE PRECISION
-            WHEN pe.biosystem_id = 1
-             AND pe.partner_id = 'UFZ'
-             AND pc.exposure_duration IN (91, 94, 96)
-                THEN 96::DOUBLE PRECISION
-            WHEN pe.biosystem_id = 1
-             AND pe.partner_id = 'UFZ'
-                THEN NULL
-            ELSE pc.exposure_duration::DOUBLE PRECISION
-        END AS exposure_duration,
+        -- Missing duration as -1 inside the view (NULL again in the output): every join below is then a
+        -- plain equality, which Postgres can hash and estimate. IS NOT DISTINCT FROM joins made it plan
+        -- nested loops over ~40k x 40k rows (a build of many minutes instead of seconds)
+        COALESCE(
+            CASE
+                WHEN pe.biosystem_id = 1 AND pe.partner_id = 'UFZ' AND pc.exposure_duration IN (19, 22, 24)
+                    THEN 24::DOUBLE PRECISION
+                WHEN pe.biosystem_id = 1 AND pe.partner_id = 'UFZ' AND pc.exposure_duration IN (91, 94, 96)
+                    THEN 96::DOUBLE PRECISION
+                WHEN pe.biosystem_id = 1 AND pe.partner_id = 'UFZ'
+                    THEN NULL
+                ELSE pc.exposure_duration::DOUBLE PRECISION
+            END,
+            -1
+        ) AS exposure_duration,
         pr.analysis_flag,
         pef.data_type,
         -- Organisms per value: the condition's own count (e.g. larvae per EMBL Drosophila well),
@@ -158,7 +159,7 @@ effect_scale AS (
     JOIN group_baseline g
       ON u.norm_group = g.norm_group
      AND u.phenotype_effect_id = g.phenotype_effect_id
-     AND u.exposure_duration IS NOT DISTINCT FROM g.exposure_duration
+     AND u.exposure_duration = g.exposure_duration
     WHERE u.is_reference_control
       AND NOT u.is_count
       AND g.n_reference >= 2
@@ -177,7 +178,7 @@ exposure_scale AS (
     JOIN group_baseline g
       ON u.norm_group = g.norm_group
      AND u.phenotype_effect_id = g.phenotype_effect_id
-     AND u.exposure_duration IS NOT DISTINCT FROM g.exposure_duration
+     AND u.exposure_duration = g.exposure_duration
     WHERE NOT u.is_control
       AND NOT u.is_count
       AND u.data_type = 'numeric'
@@ -208,7 +209,7 @@ control_rate AS (
     JOIN group_baseline g
       ON u.norm_group = g.norm_group
      AND u.phenotype_effect_id = g.phenotype_effect_id
-     AND u.exposure_duration IS NOT DISTINCT FROM g.exposure_duration
+     AND u.exposure_duration = g.exposure_duration
     WHERE u.is_reference_control
       AND u.is_count
     GROUP BY u.phenotype_effect_id, u.exposure_duration
@@ -240,13 +241,13 @@ treated AS (
     LEFT JOIN group_baseline g
       ON u.norm_group = g.norm_group
      AND u.phenotype_effect_id = g.phenotype_effect_id
-     AND u.exposure_duration IS NOT DISTINCT FROM g.exposure_duration
+     AND u.exposure_duration = g.exposure_duration
     LEFT JOIN effect_scale s
       ON u.phenotype_effect_id = s.phenotype_effect_id
-     AND u.exposure_duration IS NOT DISTINCT FROM s.exposure_duration
+     AND u.exposure_duration = s.exposure_duration
     LEFT JOIN exposure_scale x
       ON u.phenotype_effect_id = x.phenotype_effect_id
-     AND u.exposure_duration IS NOT DISTINCT FROM x.exposure_duration
+     AND u.exposure_duration = x.exposure_duration
     WHERE NOT u.is_control
       AND u.ptx_code IS NOT NULL
 ),
@@ -310,11 +311,11 @@ concentration_scores AS (
     FROM treated t
     LEFT JOIN control_rate cr
       ON t.phenotype_effect_id = cr.phenotype_effect_id
-     AND t.exposure_duration IS NOT DISTINCT FROM cr.exposure_duration
+     AND t.exposure_duration = cr.exposure_duration
     LEFT JOIN count_terms ct
       ON t.ptx_code = ct.ptx_code
      AND t.phenotype_effect_id = ct.phenotype_effect_id
-     AND t.exposure_duration IS NOT DISTINCT FROM ct.exposure_duration
+     AND t.exposure_duration = ct.exposure_duration
      AND t.exposure_concentration = ct.exposure_concentration
     GROUP BY t.ptx_code, t.phenotype_effect_id, t.exposure_duration, t.exposure_concentration
 ),
@@ -324,7 +325,7 @@ valid_concentrations AS (
     LEFT JOIN flagged_share f
       ON cs.ptx_code = f.ptx_code
      AND cs.phenotype_effect_id = f.phenotype_effect_id
-     AND cs.exposure_duration IS NOT DISTINCT FROM f.exposure_duration
+     AND cs.exposure_duration = f.exposure_duration
      AND cs.exposure_concentration = f.exposure_concentration
     WHERE COALESCE(f.share, 0) < 0.5
 ),
@@ -349,12 +350,13 @@ exposure_reference_scale AS (
     FROM valid_concentrations v
     JOIN exposure_reference r
       ON v.phenotype_effect_id = r.phenotype_effect_id
-     AND v.exposure_duration IS NOT DISTINCT FROM r.exposure_duration
+     AND v.exposure_duration = r.exposure_duration
     WHERE v.diff IS NOT NULL
     GROUP BY v.phenotype_effect_id, v.exposure_duration
 ),
 scored_concentrations AS (
     -- phenotype_effect.expected_direction: deviations against the meaningful direction count as no effect
+    -- (CASE, not GREATEST/LEAST, which ignore NULL and would turn a missing score into 0)
     -- (0), e.g. a decrease in agonist reporter activation; applied after the comparison with all exposures
     SELECT
         v.ptx_code,
@@ -362,18 +364,18 @@ scored_concentrations AS (
         v.exposure_duration,
         v.exposure_concentration,
         CASE pef.expected_direction
-            WHEN 'increase' THEN GREATEST(v.diff, 0)
-            WHEN 'decrease' THEN LEAST(v.diff, 0)
+            WHEN 'increase' THEN CASE WHEN v.diff < 0 THEN 0 ELSE v.diff END
+            WHEN 'decrease' THEN CASE WHEN v.diff > 0 THEN 0 ELSE v.diff END
             ELSE v.diff
         END AS diff,
         CASE pef.expected_direction
-            WHEN 'increase' THEN GREATEST(v.z, 0)
-            WHEN 'decrease' THEN LEAST(v.z, 0)
+            WHEN 'increase' THEN CASE WHEN v.z < 0 THEN 0 ELSE v.z END
+            WHEN 'decrease' THEN CASE WHEN v.z > 0 THEN 0 ELSE v.z END
             ELSE v.z
         END AS z,
         CASE pef.expected_direction
-            WHEN 'increase' THEN GREATEST((v.diff - r.centre) / NULLIF(rs.scale, 0), 0)
-            WHEN 'decrease' THEN LEAST((v.diff - r.centre) / NULLIF(rs.scale, 0), 0)
+            WHEN 'increase' THEN CASE WHEN (v.diff - r.centre) / NULLIF(rs.scale, 0) < 0 THEN 0 ELSE (v.diff - r.centre) / NULLIF(rs.scale, 0) END
+            WHEN 'decrease' THEN CASE WHEN (v.diff - r.centre) / NULLIF(rs.scale, 0) > 0 THEN 0 ELSE (v.diff - r.centre) / NULLIF(rs.scale, 0) END
             ELSE (v.diff - r.centre) / NULLIF(rs.scale, 0)
         END AS z_exposures
     FROM valid_concentrations v
@@ -381,10 +383,10 @@ scored_concentrations AS (
       ON v.phenotype_effect_id = pef.phenotype_effect_id
     LEFT JOIN exposure_reference r
       ON v.phenotype_effect_id = r.phenotype_effect_id
-     AND v.exposure_duration IS NOT DISTINCT FROM r.exposure_duration
+     AND v.exposure_duration = r.exposure_duration
     LEFT JOIN exposure_reference_scale rs
       ON v.phenotype_effect_id = rs.phenotype_effect_id
-     AND v.exposure_duration IS NOT DISTINCT FROM rs.exposure_duration
+     AND v.exposure_duration = rs.exposure_duration
 ),
 chemical_counts AS (
     SELECT
@@ -398,7 +400,7 @@ chemical_counts AS (
     JOIN valid_concentrations v
       ON t.ptx_code = v.ptx_code
      AND t.phenotype_effect_id = v.phenotype_effect_id
-     AND t.exposure_duration IS NOT DISTINCT FROM v.exposure_duration
+     AND t.exposure_duration = v.exposure_duration
      AND t.exposure_concentration = v.exposure_concentration
     GROUP BY t.ptx_code, t.phenotype_effect_id, t.exposure_duration
 ),
@@ -480,6 +482,25 @@ peak_exposures AS (
         ABS(z_exposures) DESC,
         exposure_concentration
 ),
+directed_concentrations AS (
+    -- z with expected_direction applied, as in scored_concentrations. Kept separate: reading
+    -- scored_concentrations twice made Postgres plan the whole view far slower (minutes instead of seconds)
+    SELECT
+        v.ptx_code,
+        v.phenotype_effect_id,
+        v.exposure_duration,
+        v.exposure_concentration,
+        CASE pef.expected_direction
+            WHEN 'increase' THEN CASE WHEN v.z < 0 THEN 0 ELSE v.z END
+            WHEN 'decrease' THEN CASE WHEN v.z > 0 THEN 0 ELSE v.z END
+            ELSE v.z
+        END AS z
+    FROM valid_concentrations v
+    JOIN phenotype_effect pef
+      ON v.phenotype_effect_id = pef.phenotype_effect_id
+    WHERE v.exposure_concentration > 0
+      AND v.z IS NOT NULL
+),
 auc_steps AS (
     SELECT
         ptx_code,
@@ -489,9 +510,7 @@ auc_steps AS (
         LOG(exposure_concentration) AS log_conc,
         LAG(z) OVER w AS prev_z,
         LAG(LOG(exposure_concentration)) OVER w AS prev_log_conc
-    FROM scored_concentrations
-    WHERE exposure_concentration > 0
-      AND z IS NOT NULL
+    FROM directed_concentrations
     WINDOW w AS (
         PARTITION BY ptx_code, phenotype_effect_id, exposure_duration
         ORDER BY exposure_concentration
@@ -517,7 +536,7 @@ metrics AS (
     SELECT ptx_code, phenotype_effect_id, exposure_duration, 'z-score'::TEXT, z
     FROM peak
     UNION ALL
-    SELECT ptx_code, phenotype_effect_id, exposure_duration, 'dose-response evidence'::TEXT, metric_value
+    SELECT ptx_code, phenotype_effect_id, exposure_duration, 'AUC'::TEXT, metric_value
     FROM auc
     UNION ALL
     SELECT ptx_code, phenotype_effect_id, exposure_duration, 'z-score vs exposures'::TEXT, z_exposures
@@ -526,7 +545,7 @@ metrics AS (
 SELECT
     m.ptx_code,
     m.phenotype_effect_id,
-    m.exposure_duration,
+    NULLIF(m.exposure_duration, -1) AS exposure_duration,
     m.metric_type,
     m.metric_value,
     cc.n_experiments,
@@ -536,7 +555,7 @@ FROM metrics m
 JOIN chemical_counts cc
   ON m.ptx_code = cc.ptx_code
  AND m.phenotype_effect_id = cc.phenotype_effect_id
- AND m.exposure_duration IS NOT DISTINCT FROM cc.exposure_duration
+ AND m.exposure_duration = cc.exposure_duration
 WHERE m.metric_value IS NOT NULL;
 
 CREATE INDEX IF NOT EXISTS idx_mv_compare_heatmap_metrics_lookup
