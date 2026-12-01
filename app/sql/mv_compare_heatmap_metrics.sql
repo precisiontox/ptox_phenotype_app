@@ -39,6 +39,7 @@
 --                                log10 range = average z over the tested range (z if one concentration)
 --      'z-score vs exposures'    like 'z-score', but each concentration's score is set against all
 --                                exposures of the endpoint instead of the controls (see exposure_reference)
+-- 6. Endpoints with phenotype_effect.expected_direction count deviations only in that direction (others = 0).
 CREATE MATERIALIZED VIEW IF NOT EXISTS mv_compare_heatmap_metrics AS
 WITH base AS (
     SELECT
@@ -353,10 +354,31 @@ exposure_reference_scale AS (
     GROUP BY v.phenotype_effect_id, v.exposure_duration
 ),
 scored_concentrations AS (
+    -- phenotype_effect.expected_direction: deviations against the meaningful direction count as no effect
+    -- (0), e.g. a decrease in agonist reporter activation; applied after the comparison with all exposures
     SELECT
-        v.*,
-        (v.diff - r.centre) / NULLIF(rs.scale, 0) AS z_exposures
+        v.ptx_code,
+        v.phenotype_effect_id,
+        v.exposure_duration,
+        v.exposure_concentration,
+        CASE pef.expected_direction
+            WHEN 'increase' THEN GREATEST(v.diff, 0)
+            WHEN 'decrease' THEN LEAST(v.diff, 0)
+            ELSE v.diff
+        END AS diff,
+        CASE pef.expected_direction
+            WHEN 'increase' THEN GREATEST(v.z, 0)
+            WHEN 'decrease' THEN LEAST(v.z, 0)
+            ELSE v.z
+        END AS z,
+        CASE pef.expected_direction
+            WHEN 'increase' THEN GREATEST((v.diff - r.centre) / NULLIF(rs.scale, 0), 0)
+            WHEN 'decrease' THEN LEAST((v.diff - r.centre) / NULLIF(rs.scale, 0), 0)
+            ELSE (v.diff - r.centre) / NULLIF(rs.scale, 0)
+        END AS z_exposures
     FROM valid_concentrations v
+    JOIN phenotype_effect pef
+      ON v.phenotype_effect_id = pef.phenotype_effect_id
     LEFT JOIN exposure_reference r
       ON v.phenotype_effect_id = r.phenotype_effect_id
      AND v.exposure_duration IS NOT DISTINCT FROM r.exposure_duration
@@ -467,7 +489,7 @@ auc_steps AS (
         LOG(exposure_concentration) AS log_conc,
         LAG(z) OVER w AS prev_z,
         LAG(LOG(exposure_concentration)) OVER w AS prev_log_conc
-    FROM valid_concentrations
+    FROM scored_concentrations
     WHERE exposure_concentration > 0
       AND z IS NOT NULL
     WINDOW w AS (
