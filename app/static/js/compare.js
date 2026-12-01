@@ -118,7 +118,6 @@ function compareSelections() {
         endpoint_names: appliedEndpointNames,
         metric: document.getElementById("compare-metric-select").value,
         clustering: document.getElementById("compare-clustering-select").value,
-        toxicity_category: document.getElementById("compare-toxicity-category-select").value,
         rr_group: document.getElementById("compare-rr-group-select").value
     };
 }
@@ -126,7 +125,7 @@ function compareSelections() {
 function updateCompareMetricNote() {
     const metric = document.getElementById("compare-metric-select").value;
     const note = document.getElementById("compare-metric-note");
-    if (metric === "zscore") {
+    if (metric === "zscore" || metric === "zscore_exposures") {
         note.textContent = "Z-score colors are centered on 0, with values from -1 to +1 shown in grey as a non-significant range.";
     } else {
         note.textContent = "Heatmap colors are normalized by endpoint so endpoints with different units and scales can be compared visually.";
@@ -134,14 +133,13 @@ function updateCompareMetricNote() {
 }
 
 function updateCompareUrl() {
-    const { organism_id, effect_type, endpoint_names, metric, clustering, toxicity_category, rr_group } = compareSelections();
+    const { organism_id, effect_type, endpoint_names, metric, clustering, rr_group } = compareSelections();
     const params = new URLSearchParams();
     if (organism_id) params.set("organism_id", organism_id);
     if (effect_type) params.set("effect_type", effect_type);
     appendEndpointParams(params, endpoint_names);
     if (metric) params.set("metric", metric);
     if (clustering) params.set("clustering", clustering);
-    if (toxicity_category) params.set("toxicity_category", toxicity_category);
     if (rr_group) params.set("rr_group", rr_group);
     window.history.replaceState({}, "", `${window.location.pathname}?${params.toString()}`);
 }
@@ -153,14 +151,13 @@ function applyCompareSelectionsFromUrl() {
     const endpoint_names = params.getAll("endpoint_name").filter(Boolean);
     const metric = params.get("metric") || "difference";
     const clustering = params.get("clustering") || "default";
-    const toxicity_category = params.get("toxicity_category") || "";
     const rr_group = params.get("rr_group") || "";
 
     document.getElementById("compare-organism-select").value = organism_id;
     document.getElementById("compare-metric-select").value = metric;
     document.getElementById("compare-clustering-select").value = clustering;
 
-    return { effect_type, endpoint_names, toxicity_category, rr_group };
+    return { effect_type, endpoint_names, rr_group };
 }
 
 function getSelections() {
@@ -214,31 +211,6 @@ async function loadCompareOptions() {
 
     setSelectedEndpointNames(currentEndpoints);
     updateEndpointSelectionUi();
-}
-
-async function loadToxicityCategories(selectedCategory = "") {
-    const organism_id = document.getElementById("compare-organism-select").value;
-    const toxicitySelect = document.getElementById("compare-toxicity-category-select");
-
-    if (!organism_id) {
-        toxicitySelect.innerHTML = '<option value="">All toxicity categories</option>';
-        toxicitySelect.disabled = true;
-        return;
-    }
-
-    const response = await fetch(`${window.APP_ROOT}/api/compare/toxicity-categories?${new URLSearchParams({ organism_id }).toString()}`);
-    const data = await response.json();
-    toxicitySelect.replaceChildren(new Option("All toxicity categories", ""));
-    data.categories.forEach(x => {
-        toxicitySelect.add(new Option(`${x.tox_class} (${x.n_chemicals})`, x.tox_class));
-    });
-
-    toxicitySelect.disabled = false;
-    if ([...toxicitySelect.options].some(opt => opt.value === selectedCategory)) {
-        toxicitySelect.value = selectedCategory;
-    } else {
-        toxicitySelect.value = "";
-    }
 }
 
 async function loadRrGroups(selectedGroup = "") {
@@ -522,7 +494,7 @@ function renderComparePca(data, displayZ) {
 }
 
 async function loadCompareHeatmap() {
-    const { organism_id, effect_type, endpoint_names, metric, clustering, toxicity_category, rr_group } = compareSelections();
+    const { organism_id, effect_type, endpoint_names, metric, clustering, rr_group } = compareSelections();
     updateCompareMetricNote();
 
     if (!organism_id) {
@@ -538,7 +510,6 @@ async function loadCompareHeatmap() {
     const params = new URLSearchParams({ organism_id, metric, clustering });
     if (effect_type) params.append("effect_type", effect_type);
     appendEndpointParams(params, endpoint_names);
-    if (toxicity_category) params.append("toxicity_category", toxicity_category);
     if (rr_group) params.append("rr_group", rr_group);
 
     const response = await fetch(`${window.APP_ROOT}/api/compare/heatmap?${params.toString()}`);
@@ -566,16 +537,17 @@ async function loadCompareHeatmap() {
     // Keep the raw values for hover
     const rawZ = data.z.map(row => row.slice());
 
-    const usesZScoreColorScale = data.metric === "zscore";
+    const usesZScoreColorScale = data.metric === "zscore" || data.metric === "zscore_exposures";
     const displayZ = usesZScoreColorScale
         ? data.z.map(row => row.slice())
         : normalizeHeatmapColumns(data.z);
     renderComparePca(data, displayZ);
 
     const titleMap = {
-        difference: "Chemical comparison heatmap — Difference",
-        zscore: "Chemical comparison heatmap — Z-score",
-        response_score: "Chemical comparison heatmap — Dose-response evidence"
+        difference: "Chemical comparison heatmap — Difference at peak response",
+        zscore: "Chemical comparison heatmap — Peak z-score",
+        response_score: "Chemical comparison heatmap — AUC (area under the dose-response curve)",
+        zscore_exposures: "Chemical comparison heatmap — Peak z-score vs all exposures"
     };
 
     // Dynamic height so all chemicals are actually visible
@@ -779,10 +751,8 @@ document.getElementById("compare-organism-select").addEventListener("change", as
     clearSelectedEndpoints();
     appliedEndpointNames = [];
     updateEndpointSelectionUi();
-    document.getElementById("compare-toxicity-category-select").value = "";
     document.getElementById("compare-rr-group-select").value = "";
     await loadCompareOptions();
-    await loadToxicityCategories();
     await loadRrGroups();
     await refreshCompare();
 });
@@ -858,11 +828,6 @@ document.getElementById("compare-clustering-select").addEventListener("change", 
     updateCompareUrl();
 });
 
-document.getElementById("compare-toxicity-category-select").addEventListener("change", async function() {
-    await loadCompareHeatmap();
-    updateCompareUrl();
-});
-
 document.getElementById("compare-rr-group-select").addEventListener("change", async function() {
     await loadCompareHeatmap();
     updateCompareUrl();
@@ -890,7 +855,6 @@ Plotly.newPlot("compare-heatmap", [], {
 (async function initCompareFromUrl() {
     if (document.getElementById("compare-organism-select").value) {
         await loadCompareOptions();
-        await loadToxicityCategories(initialCompareSelections.toxicity_category);
         await loadRrGroups(initialCompareSelections.rr_group);
 
         if (initialCompareSelections.effect_type) {

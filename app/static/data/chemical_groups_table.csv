@@ -1,0 +1,910 @@
+compound_user_name,ptx_code,chemical_group
+Acrylamide,PTX007,Mode of Action: Acrylamide and reactive amide electrophiles
+Methacrylamide,PTX013,Mode of Action: Acrylamide and reactive amide electrophiles
+N-(butoxymethyl)acrylamide (NBMA),PTX010,Mode of Action: Acrylamide and reactive amide electrophiles
+N-[(2-methylpropoxy)methyl]acrylamide (NMPMA),PTX011,Mode of Action: Acrylamide and reactive amide electrophiles
+"N,N-Dimethylformamide (DMF)",PTX065,Mode of Action: Acrylamide and reactive amide electrophiles
+"N,N?Dimethylacetamide (DMA)",PTX059,Mode of Action: Acrylamide and reactive amide electrophiles
+"N,N'-diethylacrylamide (NDEA)",PTX012,Mode of Action: Acrylamide and reactive amide electrophiles
+"N,N'-methylenediacrylamide (NBA or MBA?)",PTX009,Mode of Action: Acrylamide and reactive amide electrophiles
+Acetaminophen,PTX072,Mode of Action: Analgesics / antipyretics / NSAIDs
+Diclofenac,PTX039,Mode of Action: Analgesics / antipyretics / NSAIDs
+Ibuprofen,PTX199,Mode of Action: Analgesics / antipyretics / NSAIDs
+Naproxen,PTX141,Mode of Action: Analgesics / antipyretics / NSAIDs
+Niflumic acid,PTX029,Mode of Action: Analgesics / antipyretics / NSAIDs
+Phenacetin,PTX187,Mode of Action: Analgesics / antipyretics / NSAIDs
+Amoxicillin,PTX188,Mode of Action: Antibacterials / protein and folate synthesis
+Ampicillin (trihydrate),PTX194,Mode of Action: Antibacterials / protein and folate synthesis
+Clarithromycin,PTX155,Mode of Action: Antibacterials / protein and folate synthesis
+Sulfadiazine,PTX200,Mode of Action: Antibacterials / protein and folate synthesis
+Sulfamethoxazole,PTX181,Mode of Action: Antibacterials / protein and folate synthesis
+Tetracycline,PTX063,Mode of Action: Antibacterials / protein and folate synthesis
+Tigecycline,PTX069,Mode of Action: Antibacterials / protein and folate synthesis
+Chloroquine,PTX173,Mode of Action: Antiparasitic / lysosomal antimicrobial stressors
+Mebendazole,PTX093,Mode of Action: Antiparasitic / lysosomal antimicrobial stressors
+Pentamidine,PTX186,Mode of Action: Antiparasitic / lysosomal antimicrobial stressors
+Thiabendazole,PTX212,Mode of Action: Antiparasitic / lysosomal antimicrobial stressors
+Acyclovir,PTX198,Mode of Action: Antiviral nucleoside analogues
+Adefovir dipivoxil,PTX183,Mode of Action: Antiviral nucleoside analogues
+Azidothymidine,PTX160,Mode of Action: Antiviral nucleoside analogues
+Tenofovir,PTX201,Mode of Action: Antiviral nucleoside analogues
+HC yellow 13,PTX057,Mode of Action: Aromatic amines / oxidative dye precursors
+N-Methylaniline,PTX023,Mode of Action: Aromatic amines / oxidative dye precursors
+"N,N'-bis-(2-hydroxyethyl)-2-nitro-p-phenylenediamine",PTX066,Mode of Action: Aromatic amines / oxidative dye precursors
+o-Aminophenol,PTX068,Mode of Action: Aromatic amines / oxidative dye precursors
+"Toluene-2,5-diamine",PTX064,Mode of Action: Aromatic amines / oxidative dye precursors
+Cyproconazole,PTX067,Mode of Action: Azole sterol biosynthesis inhibitors
+Difenoconazole,PTX167,Mode of Action: Azole sterol biosynthesis inhibitors
+Epoxiconazole,PTX168,Mode of Action: Azole sterol biosynthesis inhibitors
+Etaconazole,PTX177,Mode of Action: Azole sterol biosynthesis inhibitors
+Fenbuconazole,PTX165,Mode of Action: Azole sterol biosynthesis inhibitors
+Fluconazole,PTX157,Mode of Action: Azole sterol biosynthesis inhibitors
+Imazalil,PTX061,Mode of Action: Azole sterol biosynthesis inhibitors
+Itraconazole,PTX176,Mode of Action: Azole sterol biosynthesis inhibitors
+Ketoconazole,PTX175,Mode of Action: Azole sterol biosynthesis inhibitors
+Myclobutanil,PTX230,Mode of Action: Azole sterol biosynthesis inhibitors
+Penconazole,PTX178,Mode of Action: Azole sterol biosynthesis inhibitors
+Prochloraz,PTX134,Mode of Action: Azole sterol biosynthesis inhibitors
+Propiconazole,PTX174,Mode of Action: Azole sterol biosynthesis inhibitors
+Prothioconazole,PTX169,Mode of Action: Azole sterol biosynthesis inhibitors
+Tebuconazole,PTX079,Mode of Action: Azole sterol biosynthesis inhibitors
+Triadimenol,PTX025,Mode of Action: Azole sterol biosynthesis inhibitors
+Atorvastatin,PTX034,Mode of Action: Cardiovascular / renal modulators
+clofibric acid,PTX041,Mode of Action: Cardiovascular / renal modulators
+Enalapril,PTX195,Mode of Action: Cardiovascular / renal modulators
+Furosemide,PTX197,Mode of Action: Cardiovascular / renal modulators
+Irbesartan,PTX196,Mode of Action: Cardiovascular / renal modulators
+Nadolol,PTX147,Mode of Action: Cardiovascular / renal modulators
+Pamidronic acid,PTX202,Mode of Action: Cardiovascular / renal modulators
+Spironolactone,PTX110,Mode of Action: Cardiovascular / renal modulators
+Triamterene,PTX180,Mode of Action: Cardiovascular / renal modulators
+Verapamil,PTX038,Mode of Action: Cardiovascular / renal modulators
+Chlorpyrifos,PTX026,Mode of Action: Cholinesterase inhibitors
+Chlorpyrifos oxon,PTX027,Mode of Action: Cholinesterase inhibitors
+Ethoprophos,PTX002,Mode of Action: Cholinesterase inhibitors
+Fenitrothion,PTX113,Mode of Action: Cholinesterase inhibitors
+Trichlorfon,PTX077,Mode of Action: Cholinesterase inhibitors
+5-Fluorouracil,PTX104,Mode of Action: DNA replication / antimetabolite stress
+Azacytidine,PTX099,Mode of Action: DNA replication / antimetabolite stress
+Bromodeoxyuridine,PTX106,Mode of Action: DNA replication / antimetabolite stress
+Camptothecin,PTX091,Mode of Action: DNA replication / antimetabolite stress
+Ciprofloxacin,PTX191,Mode of Action: DNA replication / antimetabolite stress
+Cyclophosphamide,PTX096,Mode of Action: DNA replication / antimetabolite stress
+Cytosinearabinoside,PTX100,Mode of Action: DNA replication / antimetabolite stress
+Doxorubicin,PTX142,Mode of Action: DNA replication / antimetabolite stress
+Hydroxyurea,PTX101,Mode of Action: DNA replication / antimetabolite stress
+Methotrexate,PTX105,Mode of Action: DNA replication / antimetabolite stress
+1-ethyl-1H-imidazole,PTX075,Mode of Action: Imidazoles / triazoles and analogues
+1-Methylimidazole,PTX017,Mode of Action: Imidazoles / triazoles and analogues
+1-Vinylimidazole,PTX076,Mode of Action: Imidazoles / triazoles and analogues
+"1,2-dimethylimidazole",PTX018,Mode of Action: Imidazoles / triazoles and analogues
+"1,2,4-triazole",PTX172,Mode of Action: Imidazoles / triazoles and analogues
+1H-imidazole-1-propylamine,PTX020,Mode of Action: Imidazoles / triazoles and analogues
+2-ethyl-4-methyl imidazole,PTX019,Mode of Action: Imidazoles / triazoles and analogues
+2-ethylimidazole,PTX074,Mode of Action: Imidazoles / triazoles and analogues
+2-methyl imidazole,PTX016,Mode of Action: Imidazoles / triazoles and analogues
+4-methyl imidazole,PTX015,Mode of Action: Imidazoles / triazoles and analogues
+Imidazole,PTX014,Mode of Action: Imidazoles / triazoles and analogues
+Triazole acetic acid,PTX171,Mode of Action: Imidazoles / triazoles and analogues
+Triazole alanine,PTX166,Mode of Action: Imidazoles / triazoles and analogues
+Chloroquine,PTX173,Mode of Action: Immunomodulatory / lysosomal stressors
+Cyclosporin A,PTX062,Mode of Action: Immunomodulatory / lysosomal stressors
+dexamethasone,PTX031,Mode of Action: Immunomodulatory / lysosomal stressors
+Fingolimod,PTX024,Mode of Action: Immunomodulatory / lysosomal stressors
+Tunicamycin,PTX163,Mode of Action: Immunomodulatory / lysosomal stressors
+"1,3-Diphenylguanidine",PTX224,Mode of Action: Industrial additives / rubber antioxidants
+6PPD,PTX203,Mode of Action: Industrial additives / rubber antioxidants
+Diphenylamine,PTX033,Mode of Action: Industrial additives / rubber antioxidants
+Tetraethylthiuram disulfide,PTX092,Mode of Action: Industrial additives / rubber antioxidants
+"5,5-Diphenylhydantoin",PTX078,Mode of Action: Ion channel modulators
+Carbamazepine,PTX086,Mode of Action: Ion channel modulators
+Chlorantraniliprole,PTX219,Mode of Action: Ion channel modulators
+Fipronil,PTX088,Mode of Action: Ion channel modulators
+Flecainide,PTX150,Mode of Action: Ion channel modulators
+Lidocaine,PTX095,Mode of Action: Ion channel modulators
+Verapamil,PTX038,Mode of Action: Ion channel modulators
+Azoxystrobin,PTX090,Mode of Action: Mitochondrial / Energy metabolism disruptors
+Hexachlorophene,PTX080,Mode of Action: Mitochondrial / Energy metabolism disruptors
+Metformin (hydrochloride),PTX115,Mode of Action: Mitochondrial / Energy metabolism disruptors
+Pentachlorophenol,PTX232,Mode of Action: Mitochondrial / Energy metabolism disruptors
+Picoxystrobin,PTX044,Mode of Action: Mitochondrial / Energy metabolism disruptors
+Rotenone,PTX070,Mode of Action: Mitochondrial / Energy metabolism disruptors
+Sodium arsenite,PTX006,Mode of Action: Mitochondrial / Energy metabolism disruptors
+"5,5-Diphenylhydantoin",PTX078,Mode of Action: Neuroactive agents (CNS / synaptic)
+Amitriptyline,PTX161,Mode of Action: Neuroactive agents (CNS / synaptic)
+caffeine,PTX022,Mode of Action: Neuroactive agents (CNS / synaptic)
+Carbamazepine,PTX086,Mode of Action: Neuroactive agents (CNS / synaptic)
+Chlorpromazine,PTX085,Mode of Action: Neuroactive agents (CNS / synaptic)
+Citalopram,PTX094,Mode of Action: Neuroactive agents (CNS / synaptic)
+Clomipramine,PTX145,Mode of Action: Neuroactive agents (CNS / synaptic)
+Droperidol,PTX151,Mode of Action: Neuroactive agents (CNS / synaptic)
+Ethanol,PTX152,Mode of Action: Neuroactive agents (CNS / synaptic)
+Fipronil,PTX088,Mode of Action: Neuroactive agents (CNS / synaptic)
+fluoxetine,PTX035,Mode of Action: Neuroactive agents (CNS / synaptic)
+Haloperidol,PTX084,Mode of Action: Neuroactive agents (CNS / synaptic)
+Hydroxyzine,PTX153,Mode of Action: Neuroactive agents (CNS / synaptic)
+nicotine,PTX036,Mode of Action: Neuroactive agents (CNS / synaptic)
+Pimozide,PTX140,Mode of Action: Neuroactive agents (CNS / synaptic)
+propofol,PTX021,Mode of Action: Neuroactive agents (CNS / synaptic)
+Tramadol,PTX222,Mode of Action: Neuroactive agents (CNS / synaptic)
+valproic acid,PTX037,Mode of Action: Neuroactive agents (CNS / synaptic)
+17-Methyltestosterone,PTX111,Mode of Action: Nuclear receptor modulators / Endocrine signaling disruptors
+17alpha-Ethinylestradiol,PTX107,Mode of Action: Nuclear receptor modulators / Endocrine signaling disruptors
+17beta-Trenbolone,PTX123,Mode of Action: Nuclear receptor modulators / Endocrine signaling disruptors
+2-(4-Chloro-2-methylphenoxy)acetic acid (MCPA),PTX226,Mode of Action: Nuclear receptor modulators / Endocrine signaling disruptors
+"2,2-Bisphenol F",PTX143,Mode of Action: Nuclear receptor modulators / Endocrine signaling disruptors
+5alpha-Dihydrotestosterone,PTX125,Mode of Action: Nuclear receptor modulators / Endocrine signaling disruptors
+Acetochlor,PTX258,Mode of Action: Nuclear receptor modulators / Endocrine signaling disruptors
+Aldosterone,PTX130,Mode of Action: Nuclear receptor modulators / Endocrine signaling disruptors
+all-trans Retinoic acid,PTX083,Mode of Action: Nuclear receptor modulators / Endocrine signaling disruptors
+Anastrozole,PTX126,Mode of Action: Nuclear receptor modulators / Endocrine signaling disruptors
+bisphenol A,PTX040,Mode of Action: Nuclear receptor modulators / Endocrine signaling disruptors
+Bisphenol E,PTX235,Mode of Action: Nuclear receptor modulators / Endocrine signaling disruptors
+Bisphenol Z,PTX239,Mode of Action: Nuclear receptor modulators / Endocrine signaling disruptors
+Cadmium chloride,PTX001,Mode of Action: Nuclear receptor modulators / Endocrine signaling disruptors
+Chlorpyrifos,PTX026,Mode of Action: Nuclear receptor modulators / Endocrine signaling disruptors
+Cortisol,PTX127,Mode of Action: Nuclear receptor modulators / Endocrine signaling disruptors
+Cyproterone acetate,PTX108,Mode of Action: Nuclear receptor modulators / Endocrine signaling disruptors
+dexamethasone,PTX031,Mode of Action: Nuclear receptor modulators / Endocrine signaling disruptors
+Dutasteride,PTX135,Mode of Action: Nuclear receptor modulators / Endocrine signaling disruptors
+Estriol,PTX114,Mode of Action: Nuclear receptor modulators / Endocrine signaling disruptors
+Estrone,PTX120,Mode of Action: Nuclear receptor modulators / Endocrine signaling disruptors
+Finasteride,PTX112,Mode of Action: Nuclear receptor modulators / Endocrine signaling disruptors
+Fingolimod,PTX024,Mode of Action: Nuclear receptor modulators / Endocrine signaling disruptors
+Flutamide,PTX119,Mode of Action: Nuclear receptor modulators / Endocrine signaling disruptors
+Fulvestrant,PTX132,Mode of Action: Nuclear receptor modulators / Endocrine signaling disruptors
+Genistein,PTX028,Mode of Action: Nuclear receptor modulators / Endocrine signaling disruptors
+Levonorgestrel,PTX136,Mode of Action: Nuclear receptor modulators / Endocrine signaling disruptors
+Linuron,PTX122,Mode of Action: Nuclear receptor modulators / Endocrine signaling disruptors
+Metyrapone,PTX128,Mode of Action: Nuclear receptor modulators / Endocrine signaling disruptors
+Mifepristone,PTX137,Mode of Action: Nuclear receptor modulators / Endocrine signaling disruptors
+PCB28,PTX073,Mode of Action: Nuclear receptor modulators / Endocrine signaling disruptors
+Pentachlorophenol,PTX232,Mode of Action: Nuclear receptor modulators / Endocrine signaling disruptors
+pregnenolone,PTX030,Mode of Action: Nuclear receptor modulators / Endocrine signaling disruptors
+Progesterone,PTX109,Mode of Action: Nuclear receptor modulators / Endocrine signaling disruptors
+Raloxifene,PTX124,Mode of Action: Nuclear receptor modulators / Endocrine signaling disruptors
+Rosiglitazone,PTX185,Mode of Action: Nuclear receptor modulators / Endocrine signaling disruptors
+Sodium arsenite,PTX006,Mode of Action: Nuclear receptor modulators / Endocrine signaling disruptors
+Spironolactone,PTX110,Mode of Action: Nuclear receptor modulators / Endocrine signaling disruptors
+Tamoxifen,PTX058,Mode of Action: Nuclear receptor modulators / Endocrine signaling disruptors
+Testosterone,PTX121,Mode of Action: Nuclear receptor modulators / Endocrine signaling disruptors
+Tetrabromobisphenol A,PTX159,Mode of Action: Nuclear receptor modulators / Endocrine signaling disruptors
+Tributyltin,PTX043,Mode of Action: Nuclear receptor modulators / Endocrine signaling disruptors
+Vinclozolin,PTX117,Mode of Action: Nuclear receptor modulators / Endocrine signaling disruptors
+WY-14643 / Pirinixic acid,PTX003,Mode of Action: Nuclear receptor modulators / Endocrine signaling disruptors
+DEET,PTX206,Mode of Action: Personal care preservatives / UV filters
+Ethylparaben,PTX138,Mode of Action: Personal care preservatives / UV filters
+Methylparaben,PTX158,Mode of Action: Personal care preservatives / UV filters
+Sulisobenzone,PTX223,Mode of Action: Personal care preservatives / UV filters
+Triphenyl phosphate,PTX133,Mode of Action: Personal care preservatives / UV filters
+2-(4-Chloro-2-methylphenoxy)acetic acid (MCPA),PTX226,Mode of Action: Photosynthesis / plant growth herbicides
+"2,4-Dichlorophenoxyacetic acid",PTX225,Mode of Action: Photosynthesis / plant growth herbicides
+"2,6-Dichlorobenzamide",PTX233,Mode of Action: Photosynthesis / plant growth herbicides
+Acetochlor,PTX258,Mode of Action: Photosynthesis / plant growth herbicides
+atrazine (ATZ),PTX060,Mode of Action: Photosynthesis / plant growth herbicides
+Clopyralid,PTX208,Mode of Action: Photosynthesis / plant growth herbicides
+Diuron,PTX214,Mode of Action: Photosynthesis / plant growth herbicides
+Ethofumesate,PTX209,Mode of Action: Photosynthesis / plant growth herbicides
+Linuron,PTX122,Mode of Action: Photosynthesis / plant growth herbicides
+Terbutryn,PTX205,Mode of Action: Photosynthesis / plant growth herbicides
+all-trans Retinoic acid,PTX083,Mode of Action: PPAR agonists
+clofibric acid,PTX041,Mode of Action: PPAR agonists
+Rosiglitazone,PTX185,Mode of Action: PPAR agonists
+Tributyltin,PTX043,Mode of Action: PPAR agonists
+Irbesartan,PTX196,Mode of Action: PPAR agonists
+PFOA,PTX082,Mode of Action: PPAR agonists
+Mifepristone,PTX137,Mode of Action: PPAR agonists
+Triphenyl phosphate,PTX133,Mode of Action: PPAR agonists
+WY-14643 / Pirinixic acid,PTX003,Mode of Action: PPAR agonists
+Ethylenethiourea,PTX032,Mode of Action: Thyroid axis modulators
+Iopanoic acid,PTX131,Mode of Action: Thyroid axis modulators
+Levothyroxine,PTX129,Mode of Action: Thyroid axis modulators
+Methimazole,PTX098,Mode of Action: Thyroid axis modulators
+Perchloric acid,PTX116,Mode of Action: Thyroid axis modulators
+Propylthiouracil,PTX097,Mode of Action: Thyroid axis modulators
+Tiratricol,PTX118,Mode of Action: Thyroid axis modulators
+Carbendazim,PTX042,Mode of Action: Tubulin disruptors
+Colchicine,PTX102,Mode of Action: Tubulin disruptors
+Mebendazole,PTX093,Mode of Action: Tubulin disruptors
+Thiabendazole,PTX212,Mode of Action: Tubulin disruptors
+Acrylamide,PTX007,Others: Acrylamides & amides
+Methacrylamide,PTX013,Others: Acrylamides & amides
+N-(butoxymethyl)acrylamide (NBMA),PTX010,Others: Acrylamides & amides
+N-[(2-methylpropoxy)methyl]acrylamide (NMPMA),PTX011,Others: Acrylamides & amides
+"N,N-Dimethylformamide (DMF)",PTX065,Others: Acrylamides & amides
+"N,N?Dimethylacetamide (DMA)",PTX059,Others: Acrylamides & amides
+"N,N'-diethylacrylamide (NDEA)",PTX012,Others: Acrylamides & amides
+"N,N'-methylenediacrylamide (NBA or MBA?)",PTX009,Others: Acrylamides & amides
+1-Methylimidazole,PTX017,Others: Imidazoles & analogues
+"1,2-dimethylimidazole",PTX018,Others: Imidazoles & analogues
+1H-imidazole-1-propylamine,PTX020,Others: Imidazoles & analogues
+2-ethyl-4-methyl imidazole,PTX019,Others: Imidazoles & analogues
+2-methyl imidazole,PTX016,Others: Imidazoles & analogues
+4-methyl imidazole,PTX015,Others: Imidazoles & analogues
+Imidazole,PTX014,Others: Imidazoles & analogues
+N-Methylaniline,PTX023,Others: Imidazoles & analogues
+Butoxyethanol,PTX045,Others: Industrial miscellany
+Diphenylamine,PTX033,Others: Industrial miscellany
+HC yellow 13,PTX057,Others: Industrial miscellany
+"N,N'-bis-(2-hydroxyethyl)-2-nitro-p-phenylenediamine",PTX066,Others: Industrial miscellany
+o-Aminophenol,PTX068,Others: Industrial miscellany
+Tetraethylthiuram disulfide,PTX092,Others: Industrial miscellany
+"Toluene-2,5-diamine",PTX064,Others: Industrial miscellany
+Dutasteride,PTX135,Others: PFAS
+Fipronil,PTX088,Others: PFAS
+Flecainide,PTX150,Others: PFAS
+Flonicamid,PTX217,Others: PFAS
+fluoxetine,PTX035,Others: PFAS
+Flutamide,PTX119,Others: PFAS
+Fulvestrant,PTX132,Others: PFAS
+Niflumic acid,PTX029,Others: PFAS
+Perfluorohexanoic acid,PTX227,Others: PFAS
+PFOA,PTX082,Others: PFAS
+Picoxystrobin,PTX044,Others: PFAS
+Sorafenib,PTX144,Others: PFAS
+"1,2,4-triazole",PTX172,Toxicity: Cardiotoxicity
+"1,3-Diphenylguanidine",PTX224,Toxicity: Cardiotoxicity
+5-Fluorouracil,PTX104,Toxicity: Cardiotoxicity
+all-trans Retinoic acid,PTX083,Toxicity: Cardiotoxicity
+Amitriptyline,PTX161,Toxicity: Cardiotoxicity
+Anastrozole,PTX126,Toxicity: Cardiotoxicity
+Atorvastatin,PTX034,Toxicity: Cardiotoxicity
+Azacytidine,PTX099,Toxicity: Cardiotoxicity
+Azidothymidine,PTX160,Toxicity: Cardiotoxicity
+caffeine,PTX022,Toxicity: Cardiotoxicity
+Camptothecin,PTX091,Toxicity: Cardiotoxicity
+Chloroquine,PTX173,Toxicity: Cardiotoxicity
+Citalopram,PTX094,Toxicity: Cardiotoxicity
+Clarithromycin,PTX155,Toxicity: Cardiotoxicity
+Clomipramine,PTX145,Toxicity: Cardiotoxicity
+Colchicine,PTX102,Toxicity: Cardiotoxicity
+Cyclophosphamide,PTX096,Toxicity: Cardiotoxicity
+Cytosinearabinoside,PTX100,Toxicity: Cardiotoxicity
+Dasatinib monohydrate,PTX156,Toxicity: Cardiotoxicity
+Difenoconazole,PTX167,Toxicity: Cardiotoxicity
+Doxorubicin,PTX142,Toxicity: Cardiotoxicity
+Droperidol,PTX151,Toxicity: Cardiotoxicity
+Enalapril,PTX195,Toxicity: Cardiotoxicity
+Epoxiconazole,PTX168,Toxicity: Cardiotoxicity
+Ethoprophos,PTX002,Toxicity: Cardiotoxicity
+Ethylparaben,PTX138,Toxicity: Cardiotoxicity
+Fenitrothion,PTX113,Toxicity: Cardiotoxicity
+Fingolimod,PTX024,Toxicity: Cardiotoxicity
+Flecainide,PTX150,Toxicity: Cardiotoxicity
+fluoxetine,PTX035,Toxicity: Cardiotoxicity
+Haloperidol,PTX084,Toxicity: Cardiotoxicity
+Hydroxyzine,PTX153,Toxicity: Cardiotoxicity
+Ketoconazole,PTX175,Toxicity: Cardiotoxicity
+Lenvatinib,PTX146,Toxicity: Cardiotoxicity
+Lidocaine,PTX095,Toxicity: Cardiotoxicity
+Lithium (cation),PTX139,Toxicity: Cardiotoxicity
+Metformin (hydrochloride),PTX115,Toxicity: Cardiotoxicity
+Mifepristone,PTX137,Toxicity: Cardiotoxicity
+Naproxen,PTX141,Toxicity: Cardiotoxicity
+Penconazole,PTX178,Toxicity: Cardiotoxicity
+Pentamidine,PTX186,Toxicity: Cardiotoxicity
+Pimozide,PTX140,Toxicity: Cardiotoxicity
+Rosiglitazone,PTX185,Toxicity: Cardiotoxicity
+Sodium arsenite,PTX006,Toxicity: Cardiotoxicity
+Sorafenib,PTX144,Toxicity: Cardiotoxicity
+Spironolactone,PTX110,Toxicity: Cardiotoxicity
+Tamoxifen,PTX058,Toxicity: Cardiotoxicity
+Tebuconazole,PTX079,Toxicity: Cardiotoxicity
+Tiratricol,PTX118,Toxicity: Cardiotoxicity
+Tramadol,PTX222,Toxicity: Cardiotoxicity
+Triadimenol,PTX025,Toxicity: Cardiotoxicity
+Triamterene,PTX180,Toxicity: Cardiotoxicity
+Triphenyl phosphate,PTX133,Toxicity: Cardiotoxicity
+Verapamil,PTX038,Toxicity: Cardiotoxicity
+1-Methylimidazole,PTX017,Toxicity: Genotoxicity
+"1,2,4-triazole",PTX172,Toxicity: Genotoxicity
+"1,3-Diphenylguanidine",PTX224,Toxicity: Genotoxicity
+17alpha-Ethinylestradiol,PTX107,Toxicity: Genotoxicity
+17beta-Trenbolone,PTX123,Toxicity: Genotoxicity
+2-(4-Chloro-2-methylphenoxy)acetic acid (MCPA),PTX226,Toxicity: Genotoxicity
+2-methyl imidazole,PTX016,Toxicity: Genotoxicity
+"2,2-Bisphenol F",PTX143,Toxicity: Genotoxicity
+"2,4-Dichlorophenoxyacetic acid",PTX225,Toxicity: Genotoxicity
+4-methyl imidazole,PTX015,Toxicity: Genotoxicity
+Acetochlor,PTX258,Toxicity: Genotoxicity
+Acrylamide,PTX007,Toxicity: Genotoxicity
+Aspartame,PTX103,Toxicity: Genotoxicity
+atrazine (ATZ),PTX060,Toxicity: Genotoxicity
+Azacytidine,PTX099,Toxicity: Genotoxicity
+Azidothymidine,PTX160,Toxicity: Genotoxicity
+Azoxystrobin,PTX090,Toxicity: Genotoxicity
+bisphenol A,PTX040,Toxicity: Genotoxicity
+Bromodeoxyuridine,PTX106,Toxicity: Genotoxicity
+Butoxyethanol,PTX045,Toxicity: Genotoxicity
+Cadmium chloride,PTX001,Toxicity: Genotoxicity
+caffeine,PTX022,Toxicity: Genotoxicity
+Camptothecin,PTX091,Toxicity: Genotoxicity
+Carbendazim,PTX042,Toxicity: Genotoxicity
+Chlorpyrifos,PTX026,Toxicity: Genotoxicity
+Ciprofloxacin,PTX191,Toxicity: Genotoxicity
+clofibric acid,PTX041,Toxicity: Genotoxicity
+Clopyralid,PTX208,Toxicity: Genotoxicity
+Colchicine,PTX102,Toxicity: Genotoxicity
+Cyclophosphamide,PTX096,Toxicity: Genotoxicity
+Cyprodinil,PTX221,Toxicity: Genotoxicity
+Cyproterone acetate,PTX108,Toxicity: Genotoxicity
+Cytosinearabinoside,PTX100,Toxicity: Genotoxicity
+Diphenylamine,PTX033,Toxicity: Genotoxicity
+Diuron,PTX214,Toxicity: Genotoxicity
+DMSO,PTX004,Toxicity: Genotoxicity
+Doxorubicin,PTX142,Toxicity: Genotoxicity
+Epoxiconazole,PTX168,Toxicity: Genotoxicity
+Estrone,PTX120,Toxicity: Genotoxicity
+Ethanol,PTX152,Toxicity: Genotoxicity
+Ethoprophos,PTX002,Toxicity: Genotoxicity
+Ethylenethiourea,PTX032,Toxicity: Genotoxicity
+Ethylparaben,PTX138,Toxicity: Genotoxicity
+Fenitrothion,PTX113,Toxicity: Genotoxicity
+Fipronil,PTX088,Toxicity: Genotoxicity
+Fulvestrant,PTX132,Toxicity: Genotoxicity
+Genistein,PTX028,Toxicity: Genotoxicity
+Hydroxyurea,PTX101,Toxicity: Genotoxicity
+Imazalil,PTX061,Toxicity: Genotoxicity
+Imidacloprid,PTX087,Toxicity: Genotoxicity
+Irbesartan,PTX196,Toxicity: Genotoxicity
+Linuron,PTX122,Toxicity: Genotoxicity
+Lithium (cation),PTX139,Toxicity: Genotoxicity
+Mebendazole,PTX093,Toxicity: Genotoxicity
+Methacrylamide,PTX013,Toxicity: Genotoxicity
+Methylparaben,PTX158,Toxicity: Genotoxicity
+N-Methylaniline,PTX023,Toxicity: Genotoxicity
+"N,N-Dimethylformamide (DMF)",PTX065,Toxicity: Genotoxicity
+nicotine,PTX036,Toxicity: Genotoxicity
+o-Aminophenol,PTX068,Toxicity: Genotoxicity
+Omeprazole,PTX179,Toxicity: Genotoxicity
+PCB28,PTX073,Toxicity: Genotoxicity
+Penconazole,PTX178,Toxicity: Genotoxicity
+Pentachlorophenol,PTX232,Toxicity: Genotoxicity
+Perfluorohexanoic acid,PTX227,Toxicity: Genotoxicity
+PFOA,PTX082,Toxicity: Genotoxicity
+Phenacetin,PTX187,Toxicity: Genotoxicity
+Picoxystrobin,PTX044,Toxicity: Genotoxicity
+Propiconazole,PTX174,Toxicity: Genotoxicity
+Prothioconazole,PTX169,Toxicity: Genotoxicity
+Raloxifene,PTX124,Toxicity: Genotoxicity
+Sodium arsenite,PTX006,Toxicity: Genotoxicity
+Sulisobenzone,PTX223,Toxicity: Genotoxicity
+Tamoxifen,PTX058,Toxicity: Genotoxicity
+Tebuconazole,PTX079,Toxicity: Genotoxicity
+Terbutryn,PTX205,Toxicity: Genotoxicity
+Thiabendazole,PTX212,Toxicity: Genotoxicity
+Thiamethoxam,PTX089,Toxicity: Genotoxicity
+"Toluene-2,5-diamine",PTX064,Toxicity: Genotoxicity
+Triadimenol,PTX025,Toxicity: Genotoxicity
+Tributyltin,PTX043,Toxicity: Genotoxicity
+Trichlorfon,PTX077,Toxicity: Genotoxicity
+Triphenyl phosphate,PTX133,Toxicity: Genotoxicity
+Vinclozolin,PTX117,Toxicity: Genotoxicity
+WY-14643 / Pirinixic acid,PTX003,Toxicity: Genotoxicity
+5-Fluorouracil,PTX104,Toxicity: Hematotoxicity
+Azacytidine,PTX099,Toxicity: Hematotoxicity
+Azidothymidine,PTX160,Toxicity: Hematotoxicity
+Butoxyethanol,PTX045,Toxicity: Hematotoxicity
+Camptothecin,PTX091,Toxicity: Hematotoxicity
+Carbendazim,PTX042,Toxicity: Hematotoxicity
+Cyclophosphamide,PTX096,Toxicity: Hematotoxicity
+Cytosinearabinoside,PTX100,Toxicity: Hematotoxicity
+Fulvestrant,PTX132,Toxicity: Hematotoxicity
+Methylparaben,PTX158,Toxicity: Hematotoxicity
+Prochloraz,PTX134,Toxicity: Hematotoxicity
+Sulfadiazine,PTX200,Toxicity: Hematotoxicity
+17alpha-Ethinylestradiol,PTX107,Toxicity: Hepatotoxicity
+"2,2-Bisphenol F",PTX143,Toxicity: Hepatotoxicity
+"5,5-Diphenylhydantoin",PTX078,Toxicity: Hepatotoxicity
+5alpha-Dihydrotestosterone,PTX125,Toxicity: Hepatotoxicity
+6PPD,PTX203,Toxicity: Hepatotoxicity
+Acetaminophen,PTX072,Toxicity: Hepatotoxicity
+Acetochlor,PTX258,Toxicity: Hepatotoxicity
+all-trans Retinoic acid,PTX083,Toxicity: Hepatotoxicity
+Amoxicillin,PTX188,Toxicity: Hepatotoxicity
+Ampicillin (trihydrate),PTX194,Toxicity: Hepatotoxicity
+Anastrozole,PTX126,Toxicity: Hepatotoxicity
+Atorvastatin,PTX034,Toxicity: Hepatotoxicity
+Azacytidine,PTX099,Toxicity: Hepatotoxicity
+Azidothymidine,PTX160,Toxicity: Hepatotoxicity
+Azoxystrobin,PTX090,Toxicity: Hepatotoxicity
+bisphenol A,PTX040,Toxicity: Hepatotoxicity
+Cadmium chloride,PTX001,Toxicity: Hepatotoxicity
+caffeine,PTX022,Toxicity: Hepatotoxicity
+Carbamazepine,PTX086,Toxicity: Hepatotoxicity
+Carbendazim,PTX042,Toxicity: Hepatotoxicity
+Chloroquine,PTX173,Toxicity: Hepatotoxicity
+Chlorpromazine,PTX085,Toxicity: Hepatotoxicity
+Ciprofloxacin,PTX191,Toxicity: Hepatotoxicity
+Citalopram,PTX094,Toxicity: Hepatotoxicity
+Clarithromycin,PTX155,Toxicity: Hepatotoxicity
+clofibric acid,PTX041,Toxicity: Hepatotoxicity
+Clomipramine,PTX145,Toxicity: Hepatotoxicity
+Colchicine,PTX102,Toxicity: Hepatotoxicity
+Cyclophosphamide,PTX096,Toxicity: Hepatotoxicity
+Cyproconazole,PTX067,Toxicity: Hepatotoxicity
+Cyprodinil,PTX221,Toxicity: Hepatotoxicity
+Cyproterone acetate,PTX108,Toxicity: Hepatotoxicity
+Cytosinearabinoside,PTX100,Toxicity: Hepatotoxicity
+Dasatinib monohydrate,PTX156,Toxicity: Hepatotoxicity
+dexamethasone,PTX031,Toxicity: Hepatotoxicity
+Diclofenac,PTX039,Toxicity: Hepatotoxicity
+Difenoconazole,PTX167,Toxicity: Hepatotoxicity
+Diphenylamine,PTX033,Toxicity: Hepatotoxicity
+DMSO,PTX004,Toxicity: Hepatotoxicity
+Droperidol,PTX151,Toxicity: Hepatotoxicity
+Dutasteride,PTX135,Toxicity: Hepatotoxicity
+Enalapril,PTX195,Toxicity: Hepatotoxicity
+Epoxiconazole,PTX168,Toxicity: Hepatotoxicity
+Estrone,PTX120,Toxicity: Hepatotoxicity
+Ethanol,PTX152,Toxicity: Hepatotoxicity
+Ethoprophos,PTX002,Toxicity: Hepatotoxicity
+Fenhexamid,PTX231,Toxicity: Hepatotoxicity
+Fenitrothion,PTX113,Toxicity: Hepatotoxicity
+Finasteride,PTX112,Toxicity: Hepatotoxicity
+Fingolimod,PTX024,Toxicity: Hepatotoxicity
+Fipronil,PTX088,Toxicity: Hepatotoxicity
+Flecainide,PTX150,Toxicity: Hepatotoxicity
+Fluconazole,PTX157,Toxicity: Hepatotoxicity
+fluoxetine,PTX035,Toxicity: Hepatotoxicity
+Flutamide,PTX119,Toxicity: Hepatotoxicity
+Hexachlorophene,PTX080,Toxicity: Hepatotoxicity
+Hydroxyzine,PTX153,Toxicity: Hepatotoxicity
+Ibuprofen,PTX199,Toxicity: Hepatotoxicity
+Imazalil,PTX061,Toxicity: Hepatotoxicity
+Imidacloprid,PTX087,Toxicity: Hepatotoxicity
+Imidazole,PTX014,Toxicity: Hepatotoxicity
+Irbesartan,PTX196,Toxicity: Hepatotoxicity
+Itraconazole,PTX176,Toxicity: Hepatotoxicity
+Ketoconazole,PTX175,Toxicity: Hepatotoxicity
+Lenvatinib,PTX146,Toxicity: Hepatotoxicity
+Levonorgestrel,PTX136,Toxicity: Hepatotoxicity
+Levothyroxine,PTX129,Toxicity: Hepatotoxicity
+Lithium (cation),PTX139,Toxicity: Hepatotoxicity
+Mebendazole,PTX093,Toxicity: Hepatotoxicity
+Metformin (hydrochloride),PTX115,Toxicity: Hepatotoxicity
+Methimazole,PTX098,Toxicity: Hepatotoxicity
+Methotrexate,PTX105,Toxicity: Hepatotoxicity
+Methylparaben,PTX158,Toxicity: Hepatotoxicity
+Metyrapone,PTX128,Toxicity: Hepatotoxicity
+Mifepristone,PTX137,Toxicity: Hepatotoxicity
+Myclobutanil,PTX230,Toxicity: Hepatotoxicity
+"N,N-Dimethylformamide (DMF)",PTX065,Toxicity: Hepatotoxicity
+"N,N?Dimethylacetamide (DMA)",PTX059,Toxicity: Hepatotoxicity
+Nadolol,PTX147,Toxicity: Hepatotoxicity
+Naproxen,PTX141,Toxicity: Hepatotoxicity
+Omeprazole,PTX179,Toxicity: Hepatotoxicity
+PCB28,PTX073,Toxicity: Hepatotoxicity
+Pentachlorophenol,PTX232,Toxicity: Hepatotoxicity
+Pentamidine,PTX186,Toxicity: Hepatotoxicity
+Perfluorohexanoic acid,PTX227,Toxicity: Hepatotoxicity
+PFOA,PTX082,Toxicity: Hepatotoxicity
+Phenacetin,PTX187,Toxicity: Hepatotoxicity
+Pimozide,PTX140,Toxicity: Hepatotoxicity
+pregnenolone,PTX030,Toxicity: Hepatotoxicity
+Prochloraz,PTX134,Toxicity: Hepatotoxicity
+Propiconazole,PTX174,Toxicity: Hepatotoxicity
+propofol,PTX021,Toxicity: Hepatotoxicity
+Propylthiouracil,PTX097,Toxicity: Hepatotoxicity
+Prothioconazole,PTX169,Toxicity: Hepatotoxicity
+Raloxifene,PTX124,Toxicity: Hepatotoxicity
+Rosiglitazone,PTX185,Toxicity: Hepatotoxicity
+Sodium arsenite,PTX006,Toxicity: Hepatotoxicity
+Sorafenib,PTX144,Toxicity: Hepatotoxicity
+Spironolactone,PTX110,Toxicity: Hepatotoxicity
+Sulfadiazine,PTX200,Toxicity: Hepatotoxicity
+Sulfamethoxazole,PTX181,Toxicity: Hepatotoxicity
+Tamoxifen,PTX058,Toxicity: Hepatotoxicity
+Tebuconazole,PTX079,Toxicity: Hepatotoxicity
+Testosterone,PTX121,Toxicity: Hepatotoxicity
+Tetrabromobisphenol A,PTX159,Toxicity: Hepatotoxicity
+Tetracycline,PTX063,Toxicity: Hepatotoxicity
+Tetraethylthiuram disulfide,PTX092,Toxicity: Hepatotoxicity
+Thiabendazole,PTX212,Toxicity: Hepatotoxicity
+Thiamethoxam,PTX089,Toxicity: Hepatotoxicity
+Tigecycline,PTX069,Toxicity: Hepatotoxicity
+Tiratricol,PTX118,Toxicity: Hepatotoxicity
+Tramadol,PTX222,Toxicity: Hepatotoxicity
+Triamterene,PTX180,Toxicity: Hepatotoxicity
+Tributyltin,PTX043,Toxicity: Hepatotoxicity
+Trichlorfon,PTX077,Toxicity: Hepatotoxicity
+Triphenyl phosphate,PTX133,Toxicity: Hepatotoxicity
+valproic acid,PTX037,Toxicity: Hepatotoxicity
+Verapamil,PTX038,Toxicity: Hepatotoxicity
+WY-14643 / Pirinixic acid,PTX003,Toxicity: Hepatotoxicity
+17alpha-Ethinylestradiol,PTX107,Toxicity: Immunotoxicity
+17beta-Trenbolone,PTX123,Toxicity: Immunotoxicity
+2-(4-Chloro-2-methylphenoxy)acetic acid (MCPA),PTX226,Toxicity: Immunotoxicity
+"2,2-Bisphenol F",PTX143,Toxicity: Immunotoxicity
+Acetochlor,PTX258,Toxicity: Immunotoxicity
+atrazine (ATZ),PTX060,Toxicity: Immunotoxicity
+Azoxystrobin,PTX090,Toxicity: Immunotoxicity
+bisphenol A,PTX040,Toxicity: Immunotoxicity
+Cadmium chloride,PTX001,Toxicity: Immunotoxicity
+Carbendazim,PTX042,Toxicity: Immunotoxicity
+Chlorantraniliprole,PTX219,Toxicity: Immunotoxicity
+Chlorpyrifos,PTX026,Toxicity: Immunotoxicity
+Cortisol,PTX127,Toxicity: Immunotoxicity
+DEET,PTX206,Toxicity: Immunotoxicity
+dexamethasone,PTX031,Toxicity: Immunotoxicity
+Difenoconazole,PTX167,Toxicity: Immunotoxicity
+Diuron,PTX214,Toxicity: Immunotoxicity
+Estrone,PTX120,Toxicity: Immunotoxicity
+Ethylenethiourea,PTX032,Toxicity: Immunotoxicity
+Fenitrothion,PTX113,Toxicity: Immunotoxicity
+Fipronil,PTX088,Toxicity: Immunotoxicity
+Genistein,PTX028,Toxicity: Immunotoxicity
+Imazalil,PTX061,Toxicity: Immunotoxicity
+Imidacloprid,PTX087,Toxicity: Immunotoxicity
+Levothyroxine,PTX129,Toxicity: Immunotoxicity
+Linuron,PTX122,Toxicity: Immunotoxicity
+Mifepristone,PTX137,Toxicity: Immunotoxicity
+Naproxen,PTX141,Toxicity: Immunotoxicity
+PCB28,PTX073,Toxicity: Immunotoxicity
+Pentachlorophenol,PTX232,Toxicity: Immunotoxicity
+PFOA,PTX082,Toxicity: Immunotoxicity
+Picoxystrobin,PTX044,Toxicity: Immunotoxicity
+Propiconazole,PTX174,Toxicity: Immunotoxicity
+Sodium arsenite,PTX006,Toxicity: Immunotoxicity
+Tebuconazole,PTX079,Toxicity: Immunotoxicity
+Tetrabromobisphenol A,PTX159,Toxicity: Immunotoxicity
+Thiamethoxam,PTX089,Toxicity: Immunotoxicity
+Tributyltin,PTX043,Toxicity: Immunotoxicity
+Triphenyl phosphate,PTX133,Toxicity: Immunotoxicity
+Vinclozolin,PTX117,Toxicity: Immunotoxicity
+2-(4-Chloro-2-methylphenoxy)acetic acid (MCPA),PTX226,Toxicity: Nephrotoxicity
+5-Fluorouracil,PTX104,Toxicity: Nephrotoxicity
+Acyclovir,PTX198,Toxicity: Nephrotoxicity
+Adefovir dipivoxil,PTX183,Toxicity: Nephrotoxicity
+Aldosterone,PTX130,Toxicity: Nephrotoxicity
+Ampicillin (trihydrate),PTX194,Toxicity: Nephrotoxicity
+Aspartame,PTX103,Toxicity: Nephrotoxicity
+Atorvastatin,PTX034,Toxicity: Nephrotoxicity
+Azacytidine,PTX099,Toxicity: Nephrotoxicity
+Cadmium chloride,PTX001,Toxicity: Nephrotoxicity
+Chloroquine,PTX173,Toxicity: Nephrotoxicity
+Ciprofloxacin,PTX191,Toxicity: Nephrotoxicity
+clofibric acid,PTX041,Toxicity: Nephrotoxicity
+Cyclophosphamide,PTX096,Toxicity: Nephrotoxicity
+Cyclosporin A,PTX062,Toxicity: Nephrotoxicity
+Diclofenac,PTX039,Toxicity: Nephrotoxicity
+Diphenylamine,PTX033,Toxicity: Nephrotoxicity
+Enalapril,PTX195,Toxicity: Nephrotoxicity
+Ethanol,PTX152,Toxicity: Nephrotoxicity
+Ethoprophos,PTX002,Toxicity: Nephrotoxicity
+Fenhexamid,PTX231,Toxicity: Nephrotoxicity
+Fingolimod,PTX024,Toxicity: Nephrotoxicity
+Fluconazole,PTX157,Toxicity: Nephrotoxicity
+Furosemide,PTX197,Toxicity: Nephrotoxicity
+Ibuprofen,PTX199,Toxicity: Nephrotoxicity
+Iopanoic acid,PTX131,Toxicity: Nephrotoxicity
+Irbesartan,PTX196,Toxicity: Nephrotoxicity
+Itraconazole,PTX176,Toxicity: Nephrotoxicity
+Ketoconazole,PTX175,Toxicity: Nephrotoxicity
+Lenvatinib,PTX146,Toxicity: Nephrotoxicity
+Lithium (cation),PTX139,Toxicity: Nephrotoxicity
+Metformin (hydrochloride),PTX115,Toxicity: Nephrotoxicity
+Methimazole,PTX098,Toxicity: Nephrotoxicity
+Methotrexate,PTX105,Toxicity: Nephrotoxicity
+N-Methylaniline,PTX023,Toxicity: Nephrotoxicity
+"N,N?Dimethylacetamide (DMA)",PTX059,Toxicity: Nephrotoxicity
+Naproxen,PTX141,Toxicity: Nephrotoxicity
+o-Aminophenol,PTX068,Toxicity: Nephrotoxicity
+Pamidronic acid,PTX202,Toxicity: Nephrotoxicity
+Penconazole,PTX178,Toxicity: Nephrotoxicity
+Pentamidine,PTX186,Toxicity: Nephrotoxicity
+Phenacetin,PTX187,Toxicity: Nephrotoxicity
+Sodium arsenite,PTX006,Toxicity: Nephrotoxicity
+Spironolactone,PTX110,Toxicity: Nephrotoxicity
+Sulfadiazine,PTX200,Toxicity: Nephrotoxicity
+Sulfamethoxazole,PTX181,Toxicity: Nephrotoxicity
+Tenofovir,PTX201,Toxicity: Nephrotoxicity
+Thiabendazole,PTX212,Toxicity: Nephrotoxicity
+Tigecycline,PTX069,Toxicity: Nephrotoxicity
+Tramadol,PTX222,Toxicity: Nephrotoxicity
+Triamterene,PTX180,Toxicity: Nephrotoxicity
+Verapamil,PTX038,Toxicity: Nephrotoxicity
+Vinclozolin,PTX117,Toxicity: Nephrotoxicity
+"1,2,4-triazole",PTX172,Toxicity: Neurotoxicity
+2-(4-Chloro-2-methylphenoxy)acetic acid (MCPA),PTX226,Toxicity: Neurotoxicity
+"2,2-Bisphenol F",PTX143,Toxicity: Neurotoxicity
+"2,4-Dichlorophenoxyacetic acid",PTX225,Toxicity: Neurotoxicity
+4-methyl imidazole,PTX015,Toxicity: Neurotoxicity
+5-Fluorouracil,PTX104,Toxicity: Neurotoxicity
+"5,5-Diphenylhydantoin",PTX078,Toxicity: Neurotoxicity
+Acrylamide,PTX007,Toxicity: Neurotoxicity
+Acyclovir,PTX198,Toxicity: Neurotoxicity
+all-trans Retinoic acid,PTX083,Toxicity: Neurotoxicity
+Amitriptyline,PTX161,Toxicity: Neurotoxicity
+Aspartame,PTX103,Toxicity: Neurotoxicity
+atrazine (ATZ),PTX060,Toxicity: Neurotoxicity
+Azoxystrobin,PTX090,Toxicity: Neurotoxicity
+bisphenol A,PTX040,Toxicity: Neurotoxicity
+Bromodeoxyuridine,PTX106,Toxicity: Neurotoxicity
+Butoxyethanol,PTX045,Toxicity: Neurotoxicity
+Cadmium chloride,PTX001,Toxicity: Neurotoxicity
+caffeine,PTX022,Toxicity: Neurotoxicity
+Camptothecin,PTX091,Toxicity: Neurotoxicity
+Carbamazepine,PTX086,Toxicity: Neurotoxicity
+Chlorantraniliprole,PTX219,Toxicity: Neurotoxicity
+Chloroquine,PTX173,Toxicity: Neurotoxicity
+Chlorpyrifos,PTX026,Toxicity: Neurotoxicity
+Chlorpyrifos oxon,PTX027,Toxicity: Neurotoxicity
+Citalopram,PTX094,Toxicity: Neurotoxicity
+Clomipramine,PTX145,Toxicity: Neurotoxicity
+Clopyralid,PTX208,Toxicity: Neurotoxicity
+Colchicine,PTX102,Toxicity: Neurotoxicity
+Cyclophosphamide,PTX096,Toxicity: Neurotoxicity
+Cyclosporin A,PTX062,Toxicity: Neurotoxicity
+Cyprodinil,PTX221,Toxicity: Neurotoxicity
+Cytosinearabinoside,PTX100,Toxicity: Neurotoxicity
+DEET,PTX206,Toxicity: Neurotoxicity
+dexamethasone,PTX031,Toxicity: Neurotoxicity
+Difenoconazole,PTX167,Toxicity: Neurotoxicity
+Diphenylamine,PTX033,Toxicity: Neurotoxicity
+DMSO,PTX004,Toxicity: Neurotoxicity
+Epoxiconazole,PTX168,Toxicity: Neurotoxicity
+Ethanol,PTX152,Toxicity: Neurotoxicity
+Ethoprophos,PTX002,Toxicity: Neurotoxicity
+Fenitrothion,PTX113,Toxicity: Neurotoxicity
+Finasteride,PTX112,Toxicity: Neurotoxicity
+Fingolimod,PTX024,Toxicity: Neurotoxicity
+Fipronil,PTX088,Toxicity: Neurotoxicity
+Flonicamid,PTX217,Toxicity: Neurotoxicity
+fluoxetine,PTX035,Toxicity: Neurotoxicity
+Fulvestrant,PTX132,Toxicity: Neurotoxicity
+Genistein,PTX028,Toxicity: Neurotoxicity
+Haloperidol,PTX084,Toxicity: Neurotoxicity
+Hexachlorophene,PTX080,Toxicity: Neurotoxicity
+Ibuprofen,PTX199,Toxicity: Neurotoxicity
+Imidacloprid,PTX087,Toxicity: Neurotoxicity
+Imidazole,PTX014,Toxicity: Neurotoxicity
+Itraconazole,PTX176,Toxicity: Neurotoxicity
+Lidocaine,PTX095,Toxicity: Neurotoxicity
+Linuron,PTX122,Toxicity: Neurotoxicity
+Lithium (cation),PTX139,Toxicity: Neurotoxicity
+Methacrylamide,PTX013,Toxicity: Neurotoxicity
+Methotrexate,PTX105,Toxicity: Neurotoxicity
+Methylparaben,PTX158,Toxicity: Neurotoxicity
+Mifepristone,PTX137,Toxicity: Neurotoxicity
+"N,N'-methylenediacrylamide (NBA or MBA?)",PTX009,Toxicity: Neurotoxicity
+Naproxen,PTX141,Toxicity: Neurotoxicity
+nicotine,PTX036,Toxicity: Neurotoxicity
+Niflumic acid,PTX029,Toxicity: Neurotoxicity
+o-Aminophenol,PTX068,Toxicity: Neurotoxicity
+PCB28,PTX073,Toxicity: Neurotoxicity
+Penconazole,PTX178,Toxicity: Neurotoxicity
+Perfluorohexanoic acid,PTX227,Toxicity: Neurotoxicity
+PFOA,PTX082,Toxicity: Neurotoxicity
+Picoxystrobin,PTX044,Toxicity: Neurotoxicity
+pregnenolone,PTX030,Toxicity: Neurotoxicity
+Prochloraz,PTX134,Toxicity: Neurotoxicity
+propofol,PTX021,Toxicity: Neurotoxicity
+Propylthiouracil,PTX097,Toxicity: Neurotoxicity
+Prothioconazole,PTX169,Toxicity: Neurotoxicity
+Raloxifene,PTX124,Toxicity: Neurotoxicity
+Rotenone,PTX070,Toxicity: Neurotoxicity
+Sodium arsenite,PTX006,Toxicity: Neurotoxicity
+Tebuconazole,PTX079,Toxicity: Neurotoxicity
+Tetrabromobisphenol A,PTX159,Toxicity: Neurotoxicity
+Tetraethylthiuram disulfide,PTX092,Toxicity: Neurotoxicity
+Thiamethoxam,PTX089,Toxicity: Neurotoxicity
+Tramadol,PTX222,Toxicity: Neurotoxicity
+Triadimenol,PTX025,Toxicity: Neurotoxicity
+Tributyltin,PTX043,Toxicity: Neurotoxicity
+Trichlorfon,PTX077,Toxicity: Neurotoxicity
+Triethyltin bromide,PTX081,Toxicity: Neurotoxicity
+Triphenyl phosphate,PTX133,Toxicity: Neurotoxicity
+valproic acid,PTX037,Toxicity: Neurotoxicity
+Verapamil,PTX038,Toxicity: Neurotoxicity
+Vinclozolin,PTX117,Toxicity: Neurotoxicity
+WY-14643 / Pirinixic acid,PTX003,Toxicity: Neurotoxicity
+Amoxicillin,PTX188,Toxicity: Ototoxicity
+Ampicillin (trihydrate),PTX194,Toxicity: Ototoxicity
+Chloroquine,PTX173,Toxicity: Ototoxicity
+Ciprofloxacin,PTX191,Toxicity: Ototoxicity
+Clarithromycin,PTX155,Toxicity: Ototoxicity
+Cortisol,PTX127,Toxicity: Ototoxicity
+dexamethasone,PTX031,Toxicity: Ototoxicity
+Furosemide,PTX197,Toxicity: Ototoxicity
+Sulfadiazine,PTX200,Toxicity: Ototoxicity
+Triamterene,PTX180,Toxicity: Ototoxicity
+Triethyltin bromide,PTX081,Toxicity: Ototoxicity
+17-Methyltestosterone,PTX111,Use Category: Endogenous
+17alpha-Ethinylestradiol,PTX107,Use Category: Endogenous
+5alpha-Dihydrotestosterone,PTX125,Use Category: Endogenous
+Aldosterone,PTX130,Use Category: Endogenous
+clofibric acid,PTX041,Use Category: Endogenous
+Estriol,PTX114,Use Category: Endogenous
+Estrone,PTX120,Use Category: Endogenous
+Levonorgestrel,PTX136,Use Category: Endogenous
+Levothyroxine,PTX129,Use Category: Endogenous
+pregnenolone,PTX030,Use Category: Endogenous
+Testosterone,PTX121,Use Category: Endogenous
+17beta-Trenbolone,PTX123,Use Category: Food and other consumption
+Acrylamide,PTX007,Use Category: Food and other consumption
+Aspartame,PTX103,Use Category: Food and other consumption
+caffeine,PTX022,Use Category: Food and other consumption
+Methacrylamide,PTX013,Use Category: Food and other consumption
+1-ethyl-1H-imidazole,PTX075,Use Category: Industry and consumer goods
+1-Methylimidazole,PTX017,Use Category: Industry and consumer goods
+1-Vinylimidazole,PTX076,Use Category: Industry and consumer goods
+"1,2-dimethylimidazole",PTX018,Use Category: Industry and consumer goods
+"1,3-Diphenylguanidine",PTX224,Use Category: Industry and consumer goods
+1H-imidazole-1-propylamine,PTX020,Use Category: Industry and consumer goods
+2-ethyl-4-methyl imidazole,PTX019,Use Category: Industry and consumer goods
+2-ethylimidazole,PTX074,Use Category: Industry and consumer goods
+2-methyl imidazole,PTX016,Use Category: Industry and consumer goods
+"2,2-Bisphenol F",PTX143,Use Category: Industry and consumer goods
+4-methyl imidazole,PTX015,Use Category: Industry and consumer goods
+6PPD,PTX203,Use Category: Industry and consumer goods
+all-trans Retinoic acid,PTX083,Use Category: Industry and consumer goods
+bisphenol A,PTX040,Use Category: Industry and consumer goods
+Butoxyethanol,PTX045,Use Category: Industry and consumer goods
+Ethylenethiourea,PTX032,Use Category: Industry and consumer goods
+Imidazole,PTX014,Use Category: Industry and consumer goods
+Methimazole,PTX098,Use Category: Industry and consumer goods
+N-(butoxymethyl)acrylamide (NBMA),PTX010,Use Category: Industry and consumer goods
+N-[(2-methylpropoxy)methyl]acrylamide (NMPMA),PTX011,Use Category: Industry and consumer goods
+N-Methylaniline,PTX023,Use Category: Industry and consumer goods
+"N,N-Dimethylformamide (DMF)",PTX065,Use Category: Industry and consumer goods
+"N,N?Dimethylacetamide (DMA)",PTX059,Use Category: Industry and consumer goods
+"N,N'-diethylacrylamide (NDEA)",PTX012,Use Category: Industry and consumer goods
+"N,N'-methylenediacrylamide (NBA or MBA?)",PTX009,Use Category: Industry and consumer goods
+PCB28,PTX073,Use Category: Industry and consumer goods
+Perchloric acid,PTX116,Use Category: Industry and consumer goods
+Perfluorohexanoic acid,PTX227,Use Category: Industry and consumer goods
+PFOA,PTX082,Use Category: Industry and consumer goods
+Tetrabromobisphenol A,PTX159,Use Category: Industry and consumer goods
+Triphenyl phosphate,PTX133,Use Category: Industry and consumer goods
+Ethylparaben,PTX138,Use Category: Personal care products
+Genistein,PTX028,Use Category: Personal care products
+HC yellow 13,PTX057,Use Category: Personal care products
+Hexachlorophene,PTX080,Use Category: Personal care products
+Methylparaben,PTX158,Use Category: Personal care products
+"N,N'-bis-(2-hydroxyethyl)-2-nitro-p-phenylenediamine",PTX066,Use Category: Personal care products
+o-Aminophenol,PTX068,Use Category: Personal care products
+Progesterone,PTX109,Use Category: Personal care products
+Sulisobenzone,PTX223,Use Category: Personal care products
+Tigecycline,PTX069,Use Category: Personal care products
+"1,2,4-triazole",PTX172,Use Category: Pesticide
+2-(4-Chloro-2-methylphenoxy)acetic acid (MCPA),PTX226,Use Category: Pesticide
+"2,4-Dichlorophenoxyacetic acid",PTX225,Use Category: Pesticide
+"2,6-Dichlorobenzamide",PTX233,Use Category: Pesticide
+Acetochlor,PTX258,Use Category: Pesticide
+atrazine (ATZ),PTX060,Use Category: Pesticide
+Azoxystrobin,PTX090,Use Category: Pesticide
+Cadmium chloride,PTX001,Use Category: Pesticide
+Carbendazim,PTX042,Use Category: Pesticide
+Chlorantraniliprole,PTX219,Use Category: Pesticide
+Chlorpyrifos,PTX026,Use Category: Pesticide
+Chlorpyrifos oxon,PTX027,Use Category: Pesticide
+Clopyralid,PTX208,Use Category: Pesticide
+Cyproconazole,PTX067,Use Category: Pesticide
+Cyprodinil,PTX221,Use Category: Pesticide
+DEET,PTX206,Use Category: Pesticide
+Difenoconazole,PTX167,Use Category: Pesticide
+Diphenylamine,PTX033,Use Category: Pesticide
+Diuron,PTX214,Use Category: Pesticide
+Enniatin B1,PTX162,Use Category: Pesticide
+Epoxiconazole,PTX168,Use Category: Pesticide
+Etaconazole,PTX177,Use Category: Pesticide
+Ethofumesate,PTX209,Use Category: Pesticide
+Ethoprophos,PTX002,Use Category: Pesticide
+Fenbuconazole,PTX165,Use Category: Pesticide
+Fenhexamid,PTX231,Use Category: Pesticide
+Fenitrothion,PTX113,Use Category: Pesticide
+Fipronil,PTX088,Use Category: Pesticide
+Flonicamid,PTX217,Use Category: Pesticide
+Imazalil,PTX061,Use Category: Pesticide
+Imidacloprid,PTX087,Use Category: Pesticide
+Linuron,PTX122,Use Category: Pesticide
+Myclobutanil,PTX230,Use Category: Pesticide
+nicotine,PTX036,Use Category: Pesticide
+Penconazole,PTX178,Use Category: Pesticide
+Pentachlorophenol,PTX232,Use Category: Pesticide
+Prochloraz,PTX134,Use Category: Pesticide
+Propiconazole,PTX174,Use Category: Pesticide
+Prothioconazole,PTX169,Use Category: Pesticide
+Rotenone,PTX070,Use Category: Pesticide
+Sodium arsenite,PTX006,Use Category: Pesticide
+Tebuconazole,PTX079,Use Category: Pesticide
+Terbutryn,PTX205,Use Category: Pesticide
+Tetraethylthiuram disulfide,PTX092,Use Category: Pesticide
+Thiabendazole,PTX212,Use Category: Pesticide
+Thiamethoxam,PTX089,Use Category: Pesticide
+Triadimenol,PTX025,Use Category: Pesticide
+Triazole acetic acid,PTX171,Use Category: Pesticide
+Triazole alanine,PTX166,Use Category: Pesticide
+Tributyltin,PTX043,Use Category: Pesticide
+Trichlorfon,PTX077,Use Category: Pesticide
+Triethyltin bromide,PTX081,Use Category: Pesticide
+Tunicamycin,PTX163,Use Category: Pesticide
+Vinclozolin,PTX117,Use Category: Pesticide
+5-Fluorouracil,PTX104,Use Category: Pharmaceutical
+"5,5-Diphenylhydantoin",PTX078,Use Category: Pharmaceutical
+Acetaminophen,PTX072,Use Category: Pharmaceutical
+Acyclovir,PTX198,Use Category: Pharmaceutical
+Adefovir dipivoxil,PTX183,Use Category: Pharmaceutical
+Amitriptyline,PTX161,Use Category: Pharmaceutical
+Amoxicillin,PTX188,Use Category: Pharmaceutical
+Ampicillin (trihydrate),PTX194,Use Category: Pharmaceutical
+Anastrozole,PTX126,Use Category: Pharmaceutical
+Atorvastatin,PTX034,Use Category: Pharmaceutical
+Azacytidine,PTX099,Use Category: Pharmaceutical
+Azidothymidine,PTX160,Use Category: Pharmaceutical
+Bromodeoxyuridine,PTX106,Use Category: Pharmaceutical
+Camptothecin,PTX091,Use Category: Pharmaceutical
+Carbamazepine,PTX086,Use Category: Pharmaceutical
+Chloroquine,PTX173,Use Category: Pharmaceutical
+Chlorpromazine,PTX085,Use Category: Pharmaceutical
+Ciprofloxacin,PTX191,Use Category: Pharmaceutical
+Citalopram,PTX094,Use Category: Pharmaceutical
+Clarithromycin,PTX155,Use Category: Pharmaceutical
+Clomipramine,PTX145,Use Category: Pharmaceutical
+Colchicine,PTX102,Use Category: Pharmaceutical
+Cortisol,PTX127,Use Category: Pharmaceutical
+Cyclophosphamide,PTX096,Use Category: Pharmaceutical
+Cyclosporin A,PTX062,Use Category: Pharmaceutical
+Cyproterone acetate,PTX108,Use Category: Pharmaceutical
+Cytosinearabinoside,PTX100,Use Category: Pharmaceutical
+Dasatinib monohydrate,PTX156,Use Category: Pharmaceutical
+dexamethasone,PTX031,Use Category: Pharmaceutical
+Diclofenac,PTX039,Use Category: Pharmaceutical
+DMSO,PTX004,Use Category: Pharmaceutical
+Doxorubicin,PTX142,Use Category: Pharmaceutical
+Droperidol,PTX151,Use Category: Pharmaceutical
+Dutasteride,PTX135,Use Category: Pharmaceutical
+Enalapril,PTX195,Use Category: Pharmaceutical
+Ethanol,PTX152,Use Category: Pharmaceutical
+Finasteride,PTX112,Use Category: Pharmaceutical
+Fingolimod,PTX024,Use Category: Pharmaceutical
+Flecainide,PTX150,Use Category: Pharmaceutical
+Fluconazole,PTX157,Use Category: Pharmaceutical
+fluoxetine,PTX035,Use Category: Pharmaceutical
+Flutamide,PTX119,Use Category: Pharmaceutical
+Fulvestrant,PTX132,Use Category: Pharmaceutical
+Furosemide,PTX197,Use Category: Pharmaceutical
+Haloperidol,PTX084,Use Category: Pharmaceutical
+Hydroxyurea,PTX101,Use Category: Pharmaceutical
+Hydroxyzine,PTX153,Use Category: Pharmaceutical
+Ibuprofen,PTX199,Use Category: Pharmaceutical
+Iopanoic acid,PTX131,Use Category: Pharmaceutical
+Irbesartan,PTX196,Use Category: Pharmaceutical
+Itraconazole,PTX176,Use Category: Pharmaceutical
+Ketoconazole,PTX175,Use Category: Pharmaceutical
+Lenvatinib,PTX146,Use Category: Pharmaceutical
+Lidocaine,PTX095,Use Category: Pharmaceutical
+Lithium (cation),PTX139,Use Category: Pharmaceutical
+Mebendazole,PTX093,Use Category: Pharmaceutical
+Metformin (hydrochloride),PTX115,Use Category: Pharmaceutical
+Methotrexate,PTX105,Use Category: Pharmaceutical
+Metyrapone,PTX128,Use Category: Pharmaceutical
+Mifepristone,PTX137,Use Category: Pharmaceutical
+Nadolol,PTX147,Use Category: Pharmaceutical
+Naproxen,PTX141,Use Category: Pharmaceutical
+Niflumic acid,PTX029,Use Category: Pharmaceutical
+Omeprazole,PTX179,Use Category: Pharmaceutical
+Pamidronic acid,PTX202,Use Category: Pharmaceutical
+Pentamidine,PTX186,Use Category: Pharmaceutical
+Phenacetin,PTX187,Use Category: Pharmaceutical
+Picoxystrobin,PTX044,Use Category: Pharmaceutical
+Pimozide,PTX140,Use Category: Pharmaceutical
+propofol,PTX021,Use Category: Pharmaceutical
+Propylthiouracil,PTX097,Use Category: Pharmaceutical
+Raloxifene,PTX124,Use Category: Pharmaceutical
+Rosiglitazone,PTX185,Use Category: Pharmaceutical
+Sorafenib,PTX144,Use Category: Pharmaceutical
+Spironolactone,PTX110,Use Category: Pharmaceutical
+Sulfadiazine,PTX200,Use Category: Pharmaceutical
+Sulfamethoxazole,PTX181,Use Category: Pharmaceutical
+Tamoxifen,PTX058,Use Category: Pharmaceutical
+Tenofovir,PTX201,Use Category: Pharmaceutical
+Tetracycline,PTX063,Use Category: Pharmaceutical
+Tiratricol,PTX118,Use Category: Pharmaceutical
+"Toluene-2,5-diamine",PTX064,Use Category: Pharmaceutical
+Tramadol,PTX222,Use Category: Pharmaceutical
+Triamterene,PTX180,Use Category: Pharmaceutical
+valproic acid,PTX037,Use Category: Pharmaceutical
+Verapamil,PTX038,Use Category: Pharmaceutical
+WY-14643 / Pirinixic acid,PTX003,Use Category: Pharmaceutical

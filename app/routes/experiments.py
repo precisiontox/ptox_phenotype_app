@@ -63,10 +63,17 @@ def list_experiments():
         record_stats AS (
             SELECT
                 pc.phenotype_experiment_id,
-                COUNT(pr.phenotype_record_id) AS n_records
+                -- Recorded absences (0 in a presence/absence endpoint, data_type 'boolean' or 'count') are
+                -- stored for scoring but not counted, as on the home page
+                COUNT(pr.phenotype_record_id) FILTER (
+                    WHERE NOT (pr.effect_value IN ('0', '0.0', 'False', 'false')
+                               AND pef.data_type IN ('boolean', 'count'))
+                ) AS n_records
             FROM phenotype_condition pc
             LEFT JOIN phenotype_record pr
               ON pc.phenotype_condition_id = pr.phenotype_condition_id
+            LEFT JOIN phenotype_effect pef
+              ON pr.phenotype_effect_id = pef.phenotype_effect_id
             GROUP BY pc.phenotype_experiment_id
         ),
         chemical_lists AS (

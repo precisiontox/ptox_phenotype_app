@@ -1,5 +1,4 @@
 import csv
-import json
 import math
 import statistics
 from pathlib import Path
@@ -9,40 +8,8 @@ from app.db import fetch_all, fetch_one
 
 api_bp = Blueprint("api", __name__)
 
-TOXICITY_CATEGORIES_PATH = Path(__file__).resolve().parents[1] / "static" / "data" / "toxicity_categories.tsv"
-CHEMICAL_GROUPS_PATH = Path(__file__).resolve().parents[1] / "static" / "data" / "chemical_groups.json"
-
-
-def is_relevant_toxicity_association(score, n_refs):
-    return score > 0 and (score >= 2 or (score >= 1 and n_refs >= 3))
-
-
-def load_relevant_toxicity_categories():
-    categories_by_ptx = {}
-    if not TOXICITY_CATEGORIES_PATH.exists():
-        return categories_by_ptx
-
-    with TOXICITY_CATEGORIES_PATH.open(newline="", encoding="utf-8") as handle:
-        reader = csv.DictReader(handle, delimiter="\t")
-        for row in reader:
-            ptx_code = (row.get("ptx_code") or "").strip()
-            tox_class = (row.get("tox_class") or "").strip()
-            if not ptx_code or not tox_class:
-                continue
-
-            try:
-                score = float(row.get("score") or 0)
-                n_refs = int(float(row.get("n_refs") or 0))
-            except ValueError:
-                continue
-
-            if is_relevant_toxicity_association(score, n_refs):
-                categories_by_ptx.setdefault(ptx_code, {})[tox_class] = {
-                    "score": score,
-                    "n_refs": n_refs,
-                }
-
-    return categories_by_ptx
+# Curated chemical groups (columns: compound_user_name, ptx_code, chemical_group)
+CHEMICAL_GROUPS_PATH = Path(__file__).resolve().parents[1] / "static" / "data" / "chemical_groups_table.csv"
 
 
 def load_chemical_groups():
@@ -50,10 +17,10 @@ def load_chemical_groups():
     if not CHEMICAL_GROUPS_PATH.exists():
         return groups
 
-    with CHEMICAL_GROUPS_PATH.open(encoding="utf-8") as handle:
-        for row in json.load(handle):
+    with CHEMICAL_GROUPS_PATH.open(newline="", encoding="utf-8-sig") as handle:
+        for row in csv.DictReader(handle):
             ptx_code = (row.get("ptx_code") or "").strip()
-            group_label = (row.get("group_label") or "").strip()
+            group_label = (row.get("chemical_group") or "").strip()
             if not ptx_code or not group_label:
                 continue
             groups.setdefault(group_label, set()).add(ptx_code)
@@ -89,7 +56,8 @@ def health():
 def explore_options():
     organism_id = request.args.get("organism_id", type=int)
     effect_type = request.args.get("effect_type", type=str)
-    endpoint_name = request.args.get("endpoint_name", type=str)
+    # One or more endpoints; chemicals are those tested for any of them
+    endpoint_names = get_endpoint_names_arg()
 
     categories = []
     endpoints = []
@@ -103,6 +71,7 @@ def explore_options():
             JOIN biosystem b
               ON pef.biosystem_id = b.biosystem_id
             WHERE b.organism_id = :organism_id
+              AND pef.analysis_flag IS NULL
             ORDER BY pef.type
         """, {"organism_id": organism_id})
 
@@ -116,11 +85,13 @@ def explore_options():
             WHERE
                 b.organism_id = :organism_id
                 AND (:effect_type IS NULL OR pef.type = :effect_type)
+                AND pef.analysis_flag IS NULL
             ORDER BY pef.display_name
         """, {"organism_id": organism_id, "effect_type": effect_type or None})
 
-        if endpoint_name:
-            chemicals = fetch_all("""
+        if endpoint_names:
+            endpoint_filter_sql, endpoint_params = endpoint_name_filter(endpoint_names)
+            chemicals = fetch_all(f"""
                 SELECT DISTINCT
                     c.ptx_code,
                     c.full_ptx_code,
@@ -140,11 +111,11 @@ def explore_options():
                     b.organism_id = :organism_id
                     AND pr.effect_value IS NOT NULL
                     AND pc.is_control = FALSE
-                    AND pef.name = :endpoint_name
+                    {endpoint_filter_sql}
                 ORDER BY c.ptx_code
             """, {
                 "organism_id": organism_id,
-                "endpoint_name": endpoint_name,
+                **endpoint_params,
             })
         else:
             chemicals = fetch_all("""
@@ -822,12 +793,47 @@ def explore_ranking():
 def explore_table():
     organism_id = request.args.get("organism_id", type=int)
     effect_type = request.args.get("effect_type", type=str)
-    endpoint_name = request.args.get("endpoint_name", type=str)
-    ptx_code = request.args.get("ptx_code", type=int)
+    endpoint_names = get_endpoint_names_arg()
+    endpoint_filter_sql, endpoint_params = endpoint_name_filter(endpoint_names)
+    # Accept one or more chemicals (?ptx_code=1&ptx_code=2 or ?ptx_code=1,2).
+    ptx_codes = []
+    for raw in request.args.getlist("ptx_code"):
+        for part in raw.split(","):
+            part = part.strip()
+            if part.isdigit() and int(part) not in ptx_codes:
+                ptx_codes.append(int(part))
     show_all = request.args.get("show_all", "0") == "1"
 
     if not organism_id:
         return jsonify({"rows": []})
+
+    ptx_params = {f"ptx_code_{i}": code for i, code in enumerate(ptx_codes)}
+    ptx_in = ", ".join(f":{key}" for key in ptx_params)
+    if ptx_codes:
+        chemical_filter_sql = f"""
+            AND (
+                (pc.is_control = FALSE AND pc.ptx_code IN ({ptx_in}))
+                -- Controls only from the experiments in which a selected chemical was tested
+                -- for the selected endpoint (same rule as /explore/dose_response).
+                OR (
+                    pc.is_control = TRUE
+                    AND pc.phenotype_experiment_id IN (
+                        SELECT pc_exp.phenotype_experiment_id
+                        FROM phenotype_condition pc_exp
+                        JOIN phenotype_record pr_exp
+                          ON pr_exp.phenotype_condition_id = pc_exp.phenotype_condition_id
+                        JOIN phenotype_effect pef_exp
+                          ON pr_exp.phenotype_effect_id = pef_exp.phenotype_effect_id
+                        WHERE pc_exp.is_control = FALSE
+                          AND pc_exp.ptx_code IN ({ptx_in})
+                          AND (:effect_type IS NULL OR pef_exp.type = :effect_type)
+                          {endpoint_filter_sql.replace("pef.name", "pef_exp.name")}
+                    )
+                )
+            )
+        """
+    else:
+        chemical_filter_sql = ""
 
     sql = """
         SELECT
@@ -889,12 +895,21 @@ def explore_table():
         WHERE
             b.organism_id = :organism_id
             AND (:effect_type IS NULL OR pef.type = :effect_type)
-            AND (:endpoint_name IS NULL OR pef.name = :endpoint_name)
-            AND (
-                :ptx_code IS NULL
-                OR (pc.is_control = FALSE AND pc.ptx_code = :ptx_code)
-                OR pc.is_control = TRUE
-            )
+    """ + endpoint_filter_sql + chemical_filter_sql
+
+    if len(ptx_codes) == 1:
+        # One chemical: list each batch with its controls first, then the exposures by concentration.
+        sql += """
+        ORDER BY
+            pe.internal_experiment_batch_id NULLS LAST,
+            pe.phenotype_experiment_id,
+            pc.exposure_duration NULLS FIRST,
+            pc.is_control DESC,
+            pc.exposure_concentration NULLS FIRST,
+            pr.phenotype_record_id
+    """
+    else:
+        sql += """
         ORDER BY
             c.name NULLS FIRST,
             pe.internal_experiment_batch_id NULLS LAST,
@@ -909,8 +924,8 @@ def explore_table():
     rows = fetch_all(sql, {
         "organism_id": organism_id,
         "effect_type": effect_type or None,
-        "endpoint_name": endpoint_name or None,
-        "ptx_code": ptx_code,
+        **endpoint_params,
+        **ptx_params,
     })
 
     return jsonify({
@@ -934,6 +949,7 @@ def compare_options():
         JOIN biosystem b
           ON pef.biosystem_id = b.biosystem_id
         WHERE b.organism_id = :organism_id
+          AND pef.analysis_flag IS NULL
         ORDER BY pef.type
     """, {"organism_id": organism_id})
 
@@ -947,6 +963,7 @@ def compare_options():
         WHERE
             b.organism_id = :organism_id
             AND (:effect_type IS NULL OR pef.type = :effect_type)
+            AND pef.analysis_flag IS NULL
         ORDER BY pef.display_name
     """, {
         "organism_id": organism_id,
@@ -954,46 +971,6 @@ def compare_options():
     })
 
     return jsonify({"categories": categories, "endpoints": endpoints})
-
-
-@api_bp.route("/compare/toxicity-categories")
-def compare_toxicity_categories():
-    organism_id = request.args.get("organism_id", type=int)
-    if not organism_id:
-        return jsonify({"categories": []})
-
-    chemical_rows = fetch_all("""
-        SELECT DISTINCT
-            c.full_ptx_code
-        FROM phenotype_condition pc
-        JOIN phenotype_experiment pe
-          ON pc.phenotype_experiment_id = pe.phenotype_experiment_id
-        JOIN biosystem b
-          ON pe.biosystem_id = b.biosystem_id
-        JOIN chemical c
-          ON pc.ptx_code = c.ptx_code
-        WHERE
-            b.organism_id = :organism_id
-            AND pc.is_control = FALSE
-            AND (
-                pc.sample_type IS NULL
-                OR pc.sample_type <> 'no_cells'
-            )
-    """, {"organism_id": organism_id})
-
-    available_ptx_codes = {row["full_ptx_code"] for row in chemical_rows}
-    categories_by_ptx = load_relevant_toxicity_categories()
-    category_counts = {}
-
-    for ptx_code in available_ptx_codes:
-        for tox_class in categories_by_ptx.get(ptx_code, {}):
-            category_counts[tox_class] = category_counts.get(tox_class, 0) + 1
-
-    categories = [
-        {"tox_class": tox_class, "n_chemicals": n_chemicals}
-        for tox_class, n_chemicals in sorted(category_counts.items())
-    ]
-    return jsonify({"categories": categories})
 
 
 @api_bp.route("/compare/rr-groups")
@@ -1038,7 +1015,6 @@ def compare_heatmap():
     endpoint_names = get_endpoint_names_arg()
     metric = request.args.get("metric", default="difference", type=str)
     clustering = request.args.get("clustering", default="hierarchical", type=str)
-    toxicity_category = request.args.get("toxicity_category", type=str)
     rr_group = request.args.get("rr_group", type=str)
     if clustering not in {"default", "nearest-neighbor", "hierarchical"}:
         clustering = "hierarchical"
@@ -1051,14 +1027,14 @@ def compare_heatmap():
             "customdata": [],
             "metric": metric,
             "clustering": clustering,
-            "toxicity_category": toxicity_category,
             "rr_group": rr_group,
         })
 
     metric_type_map = {
         "difference": "difference",
         "zscore": "z-score",
-        "response_score": "dose-response evidence",
+        "response_score": "AUC",
+        "zscore_exposures": "z-score vs exposures",
     }
     if metric not in metric_type_map:
         metric = "difference"
@@ -1143,16 +1119,8 @@ def compare_heatmap():
             "customdata": [],
             "metric": metric,
             "clustering": clustering,
-            "toxicity_category": toxicity_category,
             "rr_group": rr_group,
         })
-
-    if toxicity_category:
-        categories_by_ptx = load_relevant_toxicity_categories()
-        chemical_rows = [
-            row for row in chemical_rows
-            if toxicity_category in categories_by_ptx.get(row["full_ptx_code"], {})
-        ]
 
     if rr_group:
         rr_groups = load_chemical_groups()
@@ -1173,7 +1141,6 @@ def compare_heatmap():
             "customdata": [],
             "metric": metric,
             "clustering": clustering,
-            "toxicity_category": toxicity_category,
             "rr_group": rr_group,
         })
 
@@ -1365,7 +1332,6 @@ def compare_heatmap():
         "dendrogram": dendrogram_segments,
         "metric": metric,
         "clustering": clustering,
-        "toxicity_category": toxicity_category,
         "rr_group": rr_group,
     })
 
